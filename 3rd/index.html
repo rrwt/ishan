@@ -1,8 +1,18 @@
 <!doctype html>
-<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#91cfee"><link rel="preload" as="font" type="font/ttf" href="fonts/PatrickHand-Regular.ttf" crossorigin><link rel="preload" as="font" type="font/ttf" href="fonts/DynaPuff-Bold.ttf" crossorigin><title>Ishan cumple tres</title><meta property="og:image" content="https://rrwt.github.io/ishan/3rd/portada-v2.png"><link rel="stylesheet" href="meadow.css"><link rel="stylesheet" href="invitation.css"><script src="meadow.js" defer></script><script src="visitors.js" defer></script><script src="matching.js" defer></script><script src="invitation.js" defer></script></head>
+<html lang="es-MX" class="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14244d"><link rel="preload" as="font" type="font/ttf" href="fonts/PatrickHand-Regular.ttf" crossorigin><link rel="preload" as="font" type="font/ttf" href="fonts/DynaPuff-Bold.ttf" crossorigin><title>Ishan cumple tres</title><meta property="og:image" content="https://rrwt.github.io/ishan/3rd/portada-v2.png"><link rel="stylesheet" href="meadow.css"><link rel="stylesheet" href="invitation.css"><script src="meadow.js" defer></script><script src="dinosaurs.js" defer></script><script src="visitors.js" defer></script><script src="matching.js" defer></script><script src="invitation.js" defer></script></head>
 <body>
-<aside class="meadow" aria-hidden="true">
-  <svg class="moon" viewBox="0 0 100 100">
+<button id="daylight" type="button" aria-label="Cambiar al día">
+  <svg class="sun" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <radialGradient id="sunlight" cx=".38" cy=".3" r=".7">
+        <stop stop-color="#fff7ad"/><stop offset=".7" stop-color="#ffda66"/><stop offset="1" stop-color="#ffb64d"/>
+      </radialGradient>
+    </defs>
+    <circle cx="50" cy="50" r="41" fill="none" stroke="#fff1a2" stroke-width="11" stroke-dasharray="4 17.47" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="31" fill="url(#sunlight)" stroke="#fff5bb" stroke-width="2"/>
+    <path d="M29 41Q33 31 43 29" stroke="#fffad4" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </svg>
+  <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
     <defs>
       <linearGradient id="moonlight" x2=".5" y2="1">
         <stop stop-color="#fffef2"/><stop offset="1" stop-color="#ffecb4"/>
@@ -11,6 +21,9 @@
     <path d="M55 8A41 41 0 1 0 89 68A36 36 0 0 1 55 8" fill="url(#moonlight)" stroke="#fffce4" stroke-width="2"/>
     <path fill="#fffbe0" d="M75 14q1 14 12 15-11 1-12 15-2-14-13-15 11-1 13-15M55 42l2 6 6 2-6 2-2 7-2-7-6-2 6-2ZM9 9l1.5 5L16 16l-5.5 2L9 23l-2-5-5-2 5-2Z"/>
   </svg>
+</button>
+<aside class="meadow" aria-hidden="true">
+  <div class="night-sky"></div>
   <div class="grassland">
     <svg class="track" viewBox="0 0 600 90" preserveAspectRatio="none">
       <path fill="#b2d19a" d="M0 12Q105 -8 277 29T600 22V90H0Z"/>
@@ -21,6 +34,7 @@
       <path d="M0 62C122 88 261 39 442 63Q517 75 600 59" stroke="#f7d69b" stroke-width="3" stroke-dasharray="26 5 5 12 40 28" stroke-linecap="round" fill="none"/>
       <path d="M0 84Q120 73 214 84T461 82Q541 75 600 85V90H0Z" fill="#98bc77"/>
     </svg>
+    <div class="pasture"></div>
     <svg class="race-sign" viewBox="0 0 94 110">
       <defs>
         <pattern id="checks" width="15" height="15" patternUnits="userSpaceOnUse">
@@ -202,7 +216,13 @@
 </template>
 <main>
 <section id="invitation" aria-label="Invitación de cumpleaños"><div class="pin"><div class="card">
-<nav class="card-tabs" aria-label="Invitación"><button id="games-tab" aria-haspopup="dialog">Juegos</button><a id="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Enrique+Rebsamen+1144%2C+Colonia+Del+Valle+Centro%2C+Ciudad+de+M%C3%A9xico">Mapa ↗</a></nav><article class="face front"><div class="card-art" aria-hidden="true"><i></i></div>
+<nav class="card-tabs" aria-label="Invitación">
+  <button id="dinosaurs" type="button" aria-label="Dinosaurios" aria-pressed="false" title="Dinosaurios">
+    <img src="arte/estegosaurio.webp" alt="">
+  </button>
+  <button id="games-tab" aria-haspopup="dialog">Juegos</button>
+  <a id="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Enrique+Rebsamen+1144%2C+Colonia+Del+Valle+Centro%2C+Ciudad+de+M%C3%A9xico">Cómo llegar</a>
+</nav><article class="face front"><div class="card-art" aria-hidden="true"><i></i></div>
 <svg class="illustrations" aria-hidden="true" width="0" height="0">
   <defs>
     <radialGradient id="fur" cx=".35" cy=".32" r=".72">

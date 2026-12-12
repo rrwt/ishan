@@ -185,7 +185,33 @@
         };
     }
 
-    let graze = true;
+    function playYeehaw(onEnd, local = false) {
+        const sound = new Audio(local ? 'sonidos/vaquero.wav'
+            : 'https://www.myinstants.com/media/sounds/engineer_gunslingertriplepunchfinal01.mp3');
+        sound.volume = .7;
+        // A stalled or blocked recording must not strand the rider.
+        let timeout;
+        let finished = false;
+        function watchProgress() {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => finish(false), 5000);
+        }
+        function finish(played) {
+            if (finished) return;
+            finished = true;
+            clearTimeout(timeout);
+            sound.ontimeupdate = sound.onended = sound.onerror = null;
+            sound.pause();
+            if (!played && !local) playYeehaw(onEnd, true);
+            else onEnd();
+        }
+        sound.onended = () => finish(true);
+        sound.onerror = () => finish(false);
+        sound.ontimeupdate = watchProgress;
+        watchProgress();
+        sound.play().catch(() => finish(false));
+    }
+
     function rideBy() {
         if (astronaut.disabled || document.hidden || document.querySelector('.sending, #games[open]')) {
             setTimeout(rideBy, 1000);
@@ -195,8 +221,6 @@
         cowboy.append(document.querySelector('#cowboy-art').content.cloneNode(true));
         const pose = ponyGait(cowboy);
         const still = reduced.matches;
-        const nibble = graze;
-        graze = !graze;
         let previous = performance.now();
         let x = -cowboy.offsetWidth;
         let stride = 0;
@@ -205,39 +229,45 @@
         let speed = 0;
         let dustAt = 0;
         let headAngle = 0;
-        // On short landscape screens the card reaches the path. Stop beside it.
+        let gait = null;
+        function setGait(next) {
+            if (gait === next) return;
+            gait = next;
+            sky.dispatchEvent(new CustomEvent('horse-gait', {detail: gait}));
+        }
         function restingPlace() {
-            const width = cowboy.offsetWidth;
-            const middle = (sky.clientWidth - width) / 2;
-            if (innerHeight > 550) return middle;
-            const right = document.querySelector('.card').getBoundingClientRect().right;
-            return Math.min(sky.clientWidth - width, (sky.clientWidth + right - width) / 2);
+            return Math.max(0, sign.getBoundingClientRect().left - cowboy.offsetWidth - 4);
+        }
+        function park() {
+            cowboy.style.translate = restingPlace() + 'px';
         }
         function finish() {
+            setGait(null);
             cowboy.remove();
             setTimeout(nextRace, 3200);
         }
-        let parked;
-        cowboy.addEventListener('click', () => {
-            sky.dispatchEvent(new Event('yeehaw'));
+        let parked = still;
+        cowboy.addEventListener('click', event => {
+            if (!event.isTrusted || cowboy.disabled) return;
             called = performance.now();
+            setGait(null);
+            speed = 0;
             cowboy.disabled = true;
             cowboy.classList.remove('greeting-guest');
             cowboy.classList.add('departing');
-            const callout = document.createElement('span');
-            callout.className = 'callout';
-            callout.textContent = '¡Yeehaw!';
-            cowboy.append(callout);
-            if (callout.getBoundingClientRect().right > innerWidth - 30) callout.style.left = '10%';
-            setTimeout(() => callout.remove(), 1050);
-            if (still) {
-                clearTimeout(parked);
-                parked = setTimeout(finish, 2200);
+            removeEventListener('resize', park);
+            playYeehaw(() => {
+                if (still) finish();
+                else setGait('gallop');
+            });
+            if (!still && parked) {
+                previous = called;
+                requestAnimationFrame(trot);
             }
-        }, {once:true});
+        });
         if (still) {
-            cowboy.style.left = restingPlace() + 'px';
-            parked = setTimeout(finish, 9500);
+            park();
+            addEventListener('resize', park);
             return;
         }
 
@@ -245,43 +275,48 @@
             const dt = Math.max(0, Math.min(.05, (now - previous) / 1000));
             previous = now;
             const width = cowboy.offsetWidth;
-            const middle = restingPlace();
+            const stop = restingPlace();
             const cruise = Math.max(width * 1.1, (sky.clientWidth + width) / 9);
-            const elapsed = (now - stopTime) / 1000;
-            const resting = stopTime && elapsed < (nibble ? 4.65 : 3);
+            const elapsed = stopTime ? (now - stopTime) / 1000 : 0;
             let nod = 0;
             if (called) {
                 const t = (now - called) / 1000;
-                const fast = Math.min(width * 2.65, Math.max(cruise * 1.85, sky.clientWidth * .43));
-                speed += ((t < .62 ? cruise * .2 : fast) - speed) * (1 - Math.exp(-5 * dt));
+                if (gait === 'gallop') {
+                    const fast = Math.max(cruise * 1.85, Math.min(width * 2.65, sky.clientWidth * .43));
+                    speed += (fast - speed) * (1 - Math.exp(-5 * dt));
+                }
                 nod = -13 * Math.sin(Math.PI * Math.min(1, t / 1.4));
             } else if (cowboy.matches(':focus-visible')) {
                 x = Math.max(0, Math.min(sky.clientWidth - width, x));
                 speed = 0;
             } else if (!stopTime) {
-                speed = cruise * Math.min(1, Math.sqrt(Math.max(0, (middle - x) / (width * .46))));
-                if (middle - x <= Math.max(1, speed * dt)) {
-                    x = middle;
+                speed = cruise * Math.min(1, Math.sqrt(Math.max(0, (stop - x) / (width * .46))));
+                if (stop - x <= Math.max(1, speed * dt)) {
+                    x = stop;
                     speed = 0;
                     stopTime = now;
                     cowboy.classList.add('greeting-guest');
                 }
-            } else if (resting) {
-                x = middle;
+            } else {
+                x = stop;
                 speed = 0;
-                if (nibble && elapsed > 2.65) {
+                if (elapsed > 2.65 && elapsed < 4.65) {
                     const dip = Math.min(1, elapsed - 2.65, 4.65 - elapsed);
                     nod = (57 + Math.sin(elapsed * 17) * 2.5) * Math.sin(dip * Math.PI / 2);
                 }
-            } else {
-                speed += (cruise - speed) * (1 - Math.exp(-3.5 * dt));
             }
             x += speed * dt;
             if (x >= sky.clientWidth) return finish();
             cowboy.style.translate = x + 'px';
             stride += speed * dt / (width * .63);
+            if (!called) setGait(speed > 0 ? 'trot' : null);
             headAngle += (nod - headAngle) * (1 - Math.exp(-10 * dt));
             pose(stride, Math.min(1, speed / cruise), headAngle);
+            if (!called && elapsed >= 5.3) {
+                parked = true;
+                addEventListener('resize', park);
+                return;
+            }
             if (speed > cruise * .7 && now >= dustAt) {
                 kickDust(x + width * .23, innerHeight - cowboy.getBoundingClientRect().bottom + 3);
                 dustAt = now + (called ? 110 : 225);
@@ -296,18 +331,31 @@
         car.innerHTML = '<span aria-hidden="true"></span>';
         const still = reduced.matches;
         let x = -car.offsetWidth;
-        let speed = (innerWidth - x) / 11;
+        const cruise = (innerWidth - x) / 11;
+        let speed = cruise;
         let last = performance.now();
         let dustAt = 0;
         let revEnd = 0;
+        let towAt = 0;
+        let honked = false;
+        function honk() {
+            if (honked) return;
+            honked = true;
+            sky.dispatchEvent(new Event('car-horn'));
+        }
+        function skid() {
+            const crash = {duration: 0};
+            sky.dispatchEvent(new CustomEvent('car-bump', {detail: crash}));
+            towAt = performance.now() + Math.max(750, crash.duration * 1000 + 150);
+        }
         function finish() {
             car.disabled = true;
             car.remove();
+            // Unboosted cars still skid offstage after the engine dies away.
             setTimeout(() => {
-                const crash = { duration: 0 };
-                sky.dispatchEvent(new CustomEvent('car-bump', {detail: crash}));
-                setTimeout(() => towAway(car), Math.max(750, crash.duration * 1000 + 150));
-            }, Math.max(90, revEnd - performance.now()));
+                if (!towAt) skid();
+                setTimeout(() => towAway(car), Math.max(0, towAt - performance.now()));
+            }, towAt ? 0 : Math.max(90, revEnd - performance.now()));
         }
         function drive(now) {
             const seconds = Math.max(0, Math.min(.05, (now - last) / 1000));
@@ -320,8 +368,15 @@
                     kickDust(x + width * .12);
                 }
             }
+            const previousX = x;
             if (car.matches(':focus-visible')) x = Math.max(0, Math.min(innerWidth - width, x));
             else x += speed * seconds;
+            // If autoplay is still locked on entry, save the honk for a tap on the car.
+            if (previousX < 0 && x >= 0 && navigator.userActivation?.hasBeenActive) honk();
+            if (car.disabled && !towAt && speed > cruise * 2) {
+                const post = sign.getBoundingClientRect().left;
+                if (previousX + width < post && x + width >= post) skid();
+            }
             if (x >= innerWidth) return finish();
             car.style.translate = x + 'px';
             car.style.setProperty('--spin', x / (width * .1) + 'rad');
@@ -331,6 +386,7 @@
         if (still) car.style.left = '14px';
         else drive(last);
         car.addEventListener('click', () => {
+            honk();
             sky.dispatchEvent(new Event('engine-rev'));
             revEnd = performance.now() + 1450;
             car.disabled = true;

@@ -57,9 +57,12 @@ async function turnPage(reply) {
 displayLetter(location.hash === '#rsvp' && !confirmed);
 $('#flip-back').onclick = () => turnPage(false);
 $('#open-rsvp').onclick = () => turnPage(true);
-$('#games-tab').onclick = () => {
-    if (!sending) games.showModal();
-};
+function openGames() {
+    if (sending) return;
+    games.showModal();
+    games.dispatchEvent(new Event('open-games'));
+}
+$('#games-tab').onclick = openGames;
 $('#close-games').onclick = () => games.close();
 games.addEventListener('close', () => {
     if (activeGame) chooseGame('');
@@ -91,7 +94,7 @@ async function mailReply() {
     const available = $('.pin').clientHeight / card.offsetHeight;
     card.style.setProperty('--open-scale', Math.min(.74, available * .44));
     card.style.setProperty('--closed-scale', Math.min(.86, available * .76));
-    const moon = $('.moon').getBoundingClientRect();
+    const moon = $('#daylight').getBoundingClientRect();
     const box = card.getBoundingClientRect();
     card.style.setProperty('--moon-x', moon.left + moon.width / 2 - box.left - box.width / 2 + 'px');
     card.style.setProperty('--moon-y', moon.top + moon.height / 2 - box.top - box.height / 2 + 'px');
@@ -272,4 +275,4 @@ function chooseGame(id) {
 }
 document.querySelectorAll('[data-game]').forEach(button => button.onclick = () => chooseGame(button.dataset.game));
 $('#change').onclick = () => chooseGame('');
-if (['#juguetes', '#games'].includes(location.hash)) games.showModal();
+if (['#juguetes', '#games'].includes(location.hash)) openGames();

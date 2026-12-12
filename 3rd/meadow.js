@@ -11,6 +11,13 @@
     ];
     const random = (min, max) => min + Math.random() * (max - min);
 
+    const daylight = document.querySelector('#daylight');
+    daylight.onclick = () => {
+        const night = document.documentElement.classList.toggle('night');
+        daylight.setAttribute('aria-label', night ? 'Cambiar al día' : 'Cambiar a la noche');
+        document.querySelector('meta[name="theme-color"]').content = night ? '#14244d' : '#91cfee';
+    };
+
     function popSound() {
         unlockAudio();
         const duration = .145;
@@ -50,7 +57,8 @@
             balloon.style.setProperty('--balloon', color);
             flight?.cancel();
             balloon.classList.remove('popping');
-            const lane = initial ? ((index * 5) % balloonCount + .5) / balloonCount : Math.random();
+            balloon.dispatchEvent(new Event('balloon-launch', {bubbles: true}));
+            const lane = initial ? ((index * 3) % balloonCount + .5) / balloonCount : Math.random();
             const drift = random(.06, .19);
             const phase = random(0, Math.PI * 2);
             const horizontal = step => {
@@ -97,6 +105,7 @@
             popSound();
         }
         balloon.addEventListener('click', pop);
+        balloon.addEventListener('balloon-peck', pop);
         balloon.addEventListener('focus', () => {
             if (balloon.matches(':focus-visible')) flight?.pause();
         });
@@ -107,26 +116,89 @@
         launch(true);
     }
 
-    const skidUrl = 'sonidos/derrape.wav';
-    const skidData = fetch(skidUrl).then(response => response.arrayBuffer()).catch(() => null);
-    let skidBuffer;
+    // The MP3 suffixes are the Pixabay sound IDs (DRAGON-STUDIO).
+    const effects = {
+        trot: {file: 'trote-515255.mp3', volume: .78, rate: .73},
+        gallop: {file: 'galope-339737.mp3', volume: .8, rate: 1.2},
+        honk: {file: 'bocina-386166.mp3', volume: .22},
+        rev: {file: 'motor-376881.mp3', volume: .34},
+        skid: {file: 'derrape.wav', volume: 1},
+    };
     function unlockAudio() {
         if (!audioContext) {
             audioContext = new AudioContext();
-            skidData.then(data => data && audioContext.decodeAudioData(data))
-                .then(buffer => { skidBuffer = buffer; })
-                .catch(() => { /* The native audio player can also play local files. */ });
+            for (const effect of Object.values(effects)) {
+                fetch('sonidos/' + effect.file)
+                    .then(response => response.arrayBuffer())
+                    .then(data => audioContext.decodeAudioData(data))
+                    .then(buffer => { effect.buffer = buffer; })
+                    .catch(() => { /* Local file previews can still use Audio. */ });
+            }
+            syncHooves();
         }
         if (audioContext.state === 'suspended') audioContext.resume();
     }
 
-    const yeehaw = new Audio('sonidos/vaquero.wav');
-    yeehaw.volume = .72;
-    sky.addEventListener('yeehaw', () => {
-        unlockAudio();
-        yeehaw.currentTime = 0;
-        yeehaw.play().catch(() => {});
+    // Browsers need a gesture before the first unattended hoofbeat or skid.
+    document.addEventListener('click', unlockAudio, {capture: true, once: true});
+
+    function playEffect({file, buffer, volume, rate = 1}) {
+        if (!buffer) {
+            const sound = clip('sonidos/' + file, volume);
+            sound.playbackRate = rate;
+            sound.play().catch(() => {});
+            return () => sound.pause();
+        }
+        const source = audioContext.createBufferSource();
+        const gain = audioContext.createGain();
+        source.buffer = buffer;
+        source.playbackRate.value = rate;
+        gain.gain.value = volume;
+        source.connect(gain).connect(audioContext.destination);
+        source.start();
+        return () => {
+            const now = audioContext.currentTime;
+            gain.gain.setValueAtTime(volume, now);
+            gain.gain.linearRampToValueAtTime(0, now + .08);
+            source.stop(now + .08);
+        };
+    }
+
+    function clip(url, volume, fallback) {
+        const sound = new Audio();
+        sound.volume = volume;
+        if (fallback) sound.addEventListener('error', () => {
+            const playing = !sound.paused;
+            sound.src = fallback;
+            if (playing) sound.play().catch(() => {});
+        }, {once:true});
+        sound.src = url;
+        return sound;
+    }
+    function replay(sound) {
+        sound.currentTime = 0;
+        sound.play().catch(() => {});
+    }
+    const soundboard = 'https://www.myinstants.com/media/sounds/';
+    const rocket = clip(soundboard + 'gta-san-andreas-rocket-launcher-sound.mp3', .48, 'sonidos/vuelo.wav');
+
+    const games = document.querySelector('#games');
+    let gait;
+    let stopHooves;
+    function syncHooves() {
+        stopHooves?.();
+        stopHooves = null;
+        if (gait && audioContext && !document.hidden && !games.open) {
+            stopHooves = playEffect(effects[gait]);
+        }
+    }
+    sky.addEventListener('horse-gait', event => {
+        gait = event.detail;
+        syncHooves();
     });
+    document.addEventListener('visibilitychange', syncHooves);
+    games.addEventListener('open-games', syncHooves);
+    games.addEventListener('close', syncHooves);
 
     sky.addEventListener('truck-horn', () => {
         unlockAudio();
@@ -153,43 +225,20 @@
         }
     });
 
-    sky.addEventListener('car-bump', event => {
-        if (audioContext?.state !== 'running') return;
-        if (skidBuffer) {
-            const skid = audioContext.createBufferSource();
-            skid.buffer = skidBuffer;
-            skid.connect(audioContext.destination);
-            event.detail.duration = skidBuffer.duration;
-            skid.start();
-        } else {
-            // Local file previews may allow media playback but block fetch.
-            const skid = new Audio(skidUrl);
-            event.detail.duration = 2.65;
-            skid.play().catch(() => {});
-        }
+    let stopEngine;
+    sky.addEventListener('car-horn', () => {
+        if (!document.hidden && !games.open) playEffect(effects.honk);
     });
-
     sky.addEventListener('engine-rev', () => {
         unlockAudio();
-        const now = audioContext.currentTime;
-        const volume = audioContext.createGain();
-        volume.gain.setValueAtTime(0, now);
-        volume.gain.linearRampToValueAtTime(.085, now + .07);
-        volume.gain.linearRampToValueAtTime(.06, now + .8);
-        volume.gain.exponentialRampToValueAtTime(.001, now + 1.45);
-        volume.connect(audioContext.destination);
-        // Two close pitches give the little engine a rumble as it changes gear.
-        for (const pitch of [78, 82]) {
-            const motor = audioContext.createOscillator();
-            motor.type = 'triangle';
-            motor.frequency.setValueAtTime(pitch, now);
-            motor.frequency.exponentialRampToValueAtTime(pitch * 3, now + .42);
-            motor.frequency.linearRampToValueAtTime(pitch * 1.8, now + .50);
-            motor.frequency.exponentialRampToValueAtTime(pitch * 3.6, now + 1.32);
-            motor.connect(volume);
-            motor.start(now);
-            motor.stop(now + 1.5);
-        }
+        stopEngine = playEffect(effects.rev);
+    });
+    sky.addEventListener('car-bump', event => {
+        stopEngine?.();
+        stopEngine = null;
+        if (audioContext?.state !== 'running') return;
+        event.detail.duration = effects.skid.buffer?.duration ?? 2.65;
+        playEffect(effects.skid);
     });
 
     sky.addEventListener('firework-launch', event => {
@@ -210,18 +259,11 @@
                 note.start(at);
                 note.stop(at + .22);
             }
-            const whistle = audioContext.createOscillator();
-            const volume = audioContext.createGain();
-            whistle.frequency.setValueAtTime(440, start);
-            whistle.frequency.exponentialRampToValueAtTime(1450, start + flight * .85);
-            whistle.frequency.linearRampToValueAtTime(1200, start + flight);
-            volume.gain.setValueAtTime(0, start);
-            volume.gain.linearRampToValueAtTime(.045, start + .12);
-            volume.gain.linearRampToValueAtTime(0, start + flight);
-            whistle.connect(volume).connect(audioContext.destination);
-            whistle.start(start);
-            whistle.stop(start + flight);
-        }
+            // Prime playback in the click handler, then fire at the end of the countdown.
+            rocket.play().catch(() => {});
+            rocket.pause();
+            setTimeout(() => replay(rocket), event.detail.countdown);
+        } else replay(rocket);
         // A soft thump followed by short, scattered crackles for each bloom.
         const rate = audioContext.sampleRate;
         const buffer = audioContext.createBuffer(1, rate, rate);
