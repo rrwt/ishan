@@ -3,7 +3,6 @@
     const pasture = document.querySelector('.pasture');
     const sky = document.querySelector('.balloon-sky');
     const card = document.querySelector('.card');
-    const games = document.querySelector('#games');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
     function sprite(parent, kind, parts) {
@@ -136,7 +135,7 @@
         function update(now) {
             const dt = Math.min(.06, (now - previous) / 1000);
             previous = now;
-            if (!games.open) {
+            if (!document.querySelector('dialog[open]')) {
                 const paper = card.getBoundingClientRect();
                 const candidates = [];
                 for (const node of balloons) {

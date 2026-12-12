@@ -34,7 +34,6 @@
       <path d="M0 62C122 88 261 39 442 63Q517 75 600 59" stroke="#f7d69b" stroke-width="3" stroke-dasharray="26 5 5 12 40 28" stroke-linecap="round" fill="none"/>
       <path d="M0 84Q120 73 214 84T461 82Q541 75 600 85V90H0Z" fill="#98bc77"/>
     </svg>
-    <div class="pasture"></div>
     <svg class="race-sign" viewBox="0 0 94 110">
       <defs>
         <pattern id="checks" width="15" height="15" patternUnits="userSpaceOnUse">
@@ -57,6 +56,7 @@
   </div>
 </aside>
 <div class="balloon-sky" role="group" aria-label="Juguetes y globos">
+  <div class="pasture" aria-hidden="true"></div>
   <div class="biplane" aria-hidden="true">
     <div class="pennant">¡<span class="ishan">Ishan</span> cumple 3!</div>
     <svg viewBox="0 0 150 86">
@@ -79,136 +79,88 @@
       </g>
     </svg>
   </div>
-<button id="astronaut" type="button" aria-label="Lanzar al astronauta" data-stage="ready">
-  <svg viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="#254558" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<!-- Clip art from DisneyClips.com. See arte/visitantes/README.md for sources. -->
+<button id="astronaut" type="button" aria-label="Lanzar a Buzz Lightyear" data-stage="ready">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
     <defs>
-      <linearGradient id="visor" x2=".3" y2="1"><stop stop-color="#276b83"/><stop offset="1" stop-color="#132b49"/></linearGradient>
-      <linearGradient id="suit" x2=".2" y2="1"><stop stop-color="#fffefa"/><stop offset=".7" stop-color="#fff3cf"/><stop offset="1" stop-color="#d6c5a9"/></linearGradient>
-      <g id="space-boot">
-        <rect x="35" y="72" width="13" height="22" rx="6" fill="url(#suit)"/>
-        <path fill="#ef7445" d="M34 87H48V97H29Q27 89 34 87Z"/>
-        <path d="M30 96H47"/>
-      </g>
-      <g id="space-arm">
-        <path d="M32 58Q23 60 21 72L31 76 39 61Z" fill="url(#suit)"/>
-        <path fill="#ec7043" d="M21 69 32 73Q34 82 24 81Q15 79 21 69Z"/>
-      </g>
-      <g id="jet-wing">
-        <path fill="#eb6645" d="M44 54 7 46Q1 45 1 53L3 64 40 70Z"/>
-        <path d="M8 51 9 60M16 53 17 61" stroke="#ffdd88" stroke-width="5"/>
-      </g>
+      <image id="buzz-standing" width="170" height="253" href="arte/visitantes/buzz.webp"/>
+      <image id="buzz-waving" width="209" height="287" href="arte/visitantes/saludo.webp"/>
+      <clipPath id="suit-top"><path d="M0 0H170V140H122L91 157 60 144H0Z"/></clipPath>
+      <clipPath id="suit-left"><path d="M0 133H72L89 144 80 202V253H0Z"/></clipPath>
+      <clipPath id="suit-right"><path d="M94 137L130 134H170V253H88L100 185Z"/></clipPath>
+      <clipPath id="greeting-body"><path d="M0 105L28 96 42 80 52 81V0H209V287H0Z"/></clipPath>
+      <clipPath id="greeting-arm"><path d="M0 0H49V83L36 103H0Z"/></clipPath>
     </defs>
-    <g class="canopy" stroke-width="2">
-      <path d="M-32 -30 35 61 9 -30M132 -30 65 61 91 -30" stroke="#665242"/>
-      <path fill="#eb694c" d="M-32 -28C-32 -110 132 -110 132 -28Q111 -44 91 -28Q70 -44 50 -28Q30 -44 9 -28Q-12 -44 -32 -28Z"/>
+    <g class="canopy" stroke="#665242" stroke-linejoin="round" stroke-width="2">
+      <path d="M-32 -30 20 28 9 -30M132 -30 76 9 91 -30" fill="none"/>
+      <path fill="#eb694c" d="M-32 -28C-32 -110 132 -110 132 -28Q111 -44 91 -28Q70 -44 50 -28Q29 -44 9 -28Q-12 -44 -32 -28Z"/>
       <path fill="#ffde85" d="M9 -28Q4 -87 50 -89Q96 -87 91 -28Q70 -44 50 -28Q30 -44 9 -28Z"/>
       <path fill="#5cb7b2" d="M29 -34Q29 -81 50 -89Q71 -81 71 -34Q60 -36 50 -28Q40 -36 29 -34Z"/>
-      <path d="M-21 -50Q-16 -65 4 -74" stroke="#fff6d9" stroke-width="4"/>
     </g>
     <g class="pilot">
-      <g class="jet">
-        <path d="M32 72Q27 94 39 111Q51 93 44 72ZM56 72Q50 94 61 111Q74 93 68 72Z" stroke="#ed7733" fill="#ffda56"/>
-        <path d="M39 76V96M61 76V96" stroke="#fff6bc" stroke-width="6"/>
+      <g class="standing">
+        <g transform="translate(18 2) scale(.38)">
+          <use class="boot-left" href="#buzz-standing" clip-path="url(#suit-left)"/>
+          <use class="boot-right" href="#buzz-standing" clip-path="url(#suit-right)"/>
+          <use href="#buzz-standing" clip-path="url(#suit-top)"/>
+        </g>
       </g>
-      <g class="wing-pack">
-        <use href="#jet-wing"/><use href="#jet-wing" transform="translate(100) scale(-1 1)"/>
+      <g class="saluting" transform="translate(12 0) scale(.35)">
+        <use href="#buzz-waving" clip-path="url(#greeting-body)"/>
+        <use class="glove" href="#buzz-waving" clip-path="url(#greeting-arm)"/>
       </g>
-      <use class="boot-left" href="#space-boot"/>
-      <g transform="translate(100) scale(-1 1)"><use class="boot-right" href="#space-boot"/></g>
-      <use class="arm-left" href="#space-arm"/>
-      <g transform="translate(100) scale(-1 1)"><use class="arm-right" href="#space-arm"/></g>
-      <rect x="31" y="49" width="38" height="31" rx="10" fill="url(#suit)"/>
-      <path d="M33 75H67" stroke="#398b91" stroke-width="6"/>
-      <path fill="#ffc654" stroke="#af562f" stroke-width="1.6" d="M50 56 53 61 59 62 54 66 55 72 50 69 45 72 46 66 41 62 47 61Z"/>
-      <rect x="20" y="7" width="60" height="49" rx="23" fill="url(#suit)" stroke-width="3"/>
-      <rect x="16" y="26" width="9" height="17" rx="4" fill="#e96744"/>
-      <rect x="75" y="26" width="9" height="17" rx="4" fill="#e96744"/>
-      <g class="faceplate">
-        <rect x="26" y="17" width="48" height="33" rx="16" fill="url(#visor)"/>
-        <path d="M33 28Q36 22 43 22" stroke="#a4e4ed"/>
-        <path d="M40 32V36M60 32V36" stroke="#a6fff6" stroke-width="5"/>
-        <path d="M46 40Q50 45 54 40" stroke="#a6fff6"/>
-      </g>
+      <image class="flying-pilot" x="-10" y="10" width="120" height="79"
+             transform="rotate(-65 50 50) translate(100 0) scale(-1 1)" href="arte/visitantes/vuelo.webp"/>
+      <image class="descending" x="14" width="72" height="99" href="arte/visitantes/paracaidas.webp"/>
     </g>
   </svg>
 </button>
 </div>
 <template id="cowboy-art">
-  <svg viewBox="0 0 200 186" aria-hidden="true" stroke="#542f26" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+  <svg viewBox="0 0 275 357" aria-hidden="true">
     <defs>
-      <linearGradient id="chestnut" x2=".25" y2="1">
-        <stop stop-color="#f29f59"/><stop offset=".5" stop-color="#c86b38"/><stop offset="1" stop-color="#944124"/>
-      </linearGradient>
-      <linearGradient id="straw" x2=".1" y2="1">
-        <stop stop-color="#ffdf8b"/><stop offset="1" stop-color="#d58531"/>
-      </linearGradient>
-      <g id="fetlock">
-        <path d="M-6 0L-5 19 7 20 5 0" fill="#f8e4b9"/>
-        <path d="M-6 15H7Q14 16 13 23H-7Z" fill="#473337"/>
+      <image id="woody-riding" width="275" height="357" href="arte/visitantes/woody.webp"/>
+      <!-- Keep the rider, saddle and head. The running pose has both hind
+           legs folded up, so give each leg its own joints below the saddle. -->
+      <clipPath id="horse-body">
+        <path d="M0 0H245V85L209 133 202 139 205 167 195 193 192 222 215 207 224 258H160L158 221Q138 227 124 230L113 228 100 220H0Z"/>
+      </clipPath>
+      <clipPath id="raised-hat"><path d="M0 0H140V51H0Z"/></clipPath>
+      <clipPath id="rider-body"><path d="M0 55H113L126 39 144 39V0H275V357H0Z"/></clipPath>
+      <g id="horse-shin" stroke="#180d09" stroke-width="2" stroke-linejoin="round">
+        <path d="M-10 -3Q-13 6 -10 15L-15 47Q-20 59 -8 63H8Q16 58 12 47L10 8Q12 -4 6 -7" fill="#b87542"/>
+        <path d="M6 7L6 45Q6 52 2 56" fill="none" stroke="#7d4024"/>
+        <path d="M-15 44Q5 41 14 51L13 65Q-4 71 -22 65Q-22 53 -15 44Z" fill="#881d19"/>
+        <path d="M-19 54Q-6 47 14 55" fill="none"/>
       </g>
-      <path id="haunch" d="M-11 -5Q-16 8 -7 26Q0 32 6 26L10 -5" fill="url(#chestnut)"/>
-      <path id="shoulder" d="M-9 -6L-6 26Q0 32 6 25L9 -4" fill="url(#chestnut)"/>
+      <path id="foreleg" d="M-15 -5Q-12 -19 12 -11Q18 -9 14 8L10 58Q8 65 -10 61L-13 19Z"
+            fill="#b87542" stroke="#180d09" stroke-width="2"/>
+      <path id="hindleg" d="M-20 -12Q-7 -29 15 -20Q29 -11 23 16L10 62Q1 66 -10 60L-22 23Q-27 7 -20 -12Z"
+            fill="#b87542" stroke="#180d09" stroke-width="2"/>
     </defs>
-    <ellipse class="pony-shadow" cx="98" cy="179" rx="71" ry="5" fill="#815737" opacity=".29" stroke="none"/>
-    <g class="saddle">
-      <path class="tail" fill="#603125" d="M54 107C18 89 27 142 4 135Q14 148 27 140L21 148Q42 144 40 125Q41 116 55 118Z"/>
-      <g fill="#8c4227" class="far-legs">
-        <g class="leg" transform="translate(69 130)"><use href="#haunch"/><use href="#fetlock" y="25"/></g>
-        <g class="leg" transform="translate(120 130)"><use href="#shoulder"/><use href="#fetlock" y="25"/></g>
-      </g>
-      <g class="leg" transform="translate(53 130)"><use href="#haunch"/><use href="#fetlock" y="25"/></g>
-      <g class="leg" transform="translate(136 130)"><use href="#shoulder"/><use href="#fetlock" y="25"/></g>
-      <path fill="url(#chestnut)" d="M44 136C29 120 44 97 66 100L120 102Q152 96 146 133Q140 149 101 145Q72 144 63 133"/>
-      <path fill="#fff0ca" stroke="none" d="M53 104Q64 99 78 104L85 141Q77 141 69 135Q74 126 66 123Q57 121 61 114Q64 109 53 104"/>
-      <path fill="#117776" d="M69 101L72 126Q87 136 110 127L115 103Z"/>
-      <path fill="none" stroke="#ffcc70" d="M76 119Q94 128 107 122"/>
-      <g class="pony-head">
-        <path fill="#603125" d="M153 74Q132 66 119 86L125 85 109 103 119 102 111 115 145 109Z"/>
-        <path fill="url(#chestnut)" d="M114 111Q124 90 145 79L139 60Q154 63 158 76L168 62 170 80Q181 88 182 97L194 109Q196 127 175 127L151 113 144 131"/>
-        <path fill="#ffeac7" stroke="none" d="M163 80Q178 84 181 98L189 106 179 113Q175 94 159 86"/>
-        <path fill="#582e26" d="M143 80Q158 72 169 81L164 87 164 83Q154 93 139 90L146 84 136 85Z"/>
-        <path fill="#ffd4a1" d="M175 101C156 110 170 132 186 126C205 121 194 101 175 101Z"/>
-        <circle cx="158" cy="96" r="5" fill="#291c20"/>
-        <circle cx="160" cy="94" r="2" fill="white" stroke="none"/>
-        <circle cx="187" cy="110" r="2" fill="#412825"/>
-        <path d="M180 119Q188 123 192 116" fill="none" stroke-width="2.3"/>
-        <path d="M145 82Q141 109 166 112L180 99" fill="none" stroke="#7d3024" stroke-width="5"/>
-        <circle cx="166" cy="112" r="5" fill="#ffcb56"/>
-      </g>
-      <path class="reins" d="M166 112Q125 130 121 89" fill="none"/>
-      <path fill="#8a4527" d="M64 93Q79 106 109 98L113 91Q119 90 118 97L112 110Q80 116 65 106Z"/>
-      <g class="rider">
-        <path fill="#158780" d="M97 71Q108 70 122 83L118 94 98 85Z"/>
-        <circle cx="122" cy="88" r="7" fill="#eca368"/>
-        <path fill="#1a918e" d="M64 97L66 75Q81 64 101 71L107 97Z"/>
-        <path fill="#bf432f" d="M66 67L107 68 87 86 80 76 51 84Z"/>
-        <circle cx="85" cy="78" r="4" fill="#ffcd5d"/>
-        <path fill="#365780" d="M65 96H99Q104 98 101 116L99 124H84L85 110Q64 111 65 96Z"/>
-        <path fill="#813c25" d="M82 117L102 119 101 126Q115 126 111 135H84Z"/>
-        <path d="M87 122L92 126 98 122" stroke="#ffc064" fill="none"/>
-        <g class="cowboy-face">
-          <path fill="#3b2522" d="M58 58Q44 54 53 41Q48 25 68 20L107 21Q133 30 121 53L106 63Z"/>
-          <path fill="#f6b273" d="M64 42Q89 44 97 32L113 38C133 74 84 84 65 61Q50 64 53 51Q56 45 64 50Z"/>
-          <path fill="#42231d" d="M63 34L65 55 72 49 73 39Z"/>
-          <g fill="#321e1c" stroke="none">
-            <ellipse cx="82" cy="49" rx="3.8" ry="5"/>
-            <ellipse cx="107" cy="48" rx="3.6" ry="5"/>
-            <path fill="#fff" d="M82 46h2v3h-2zM107 45h2v3h-2z"/>
-            <ellipse fill="#dd7654" cx="75" cy="56" rx="6" ry="3.5"/>
-            <ellipse fill="#dd7654" cx="111" cy="55" rx="5.5" ry="3.4"/>
+    <ellipse class="pony-shadow" cx="162" cy="349" rx="107" ry="7" fill="#533d2c" opacity=".3"/>
+    <g transform="translate(275 0) scale(-1 1)">
+      <g class="saddle">
+        <g class="far-legs">
+          <g class="leg" data-joint="front" transform="translate(115 217)">
+            <use href="#foreleg"/><use href="#horse-shin" y="60"/>
           </g>
-          <path fill="#9b3823" d="M87 57Q95 60 102 56Q97 69 87 57Z" stroke-width="2"/>
-          <g class="hat">
-            <path d="M57 32L63 12Q68 3 81 10Q103 -5 109 11L116 32" fill="url(#straw)"/>
-            <path d="M60 22Q88 26 112 19L115 32 57 35Z" fill="#17857e"/>
-            <path fill="url(#straw)" d="M33 21Q78 39 137 16C137 43 40 49 33 21Z"/>
-            <path fill="#ffe174" d="M88 16L92 22 99 22 94 28 95 35 88 31 82 35 83 28 77 23 85 22Z" stroke-width="2"/>
+          <g class="leg" data-joint="back" transform="translate(207 217)">
+            <use href="#hindleg"/><use href="#horse-shin" y="60"/>
           </g>
         </g>
-        <g class="greeting">
-          <path fill="#14837e" d="M72 71Q54 66 52 51L41 55Q45 80 65 86"/>
-          <path fill="#ffdfa0" d="M39 54L53 49 56 57 42 62Z"/>
-          <path fill="#f6b273" d="M42 53C34 49 29 37 37 36Q43 33 46 43Q50 36 53 42L51 51Z"/>
+        <path class="tail" fill="#4c150c" stroke="#160a05" stroke-width="2"
+              d="M219 173Q249 146 255 177L262 199Q269 225 279 209Q276 237 251 222Q236 213 241 192Q241 177 223 185Z"/>
+        <path fill="#b87542" stroke="#180d09" stroke-width="2" d="M141 152Q237 130 237 192Q244 237 207 239L119 229Z"/>
+        <g class="leg" data-joint="front" transform="translate(120 217)">
+          <use href="#foreleg"/><use href="#horse-shin" y="60"/>
+        </g>
+        <g class="leg" data-joint="back" transform="translate(211 217)">
+          <use href="#hindleg"/><use href="#horse-shin" y="60"/>
+        </g>
+        <g clip-path="url(#horse-body)">
+          <use href="#woody-riding" clip-path="url(#rider-body)"/>
+          <use class="hat" href="#woody-riding" clip-path="url(#raised-hat)"/>
         </g>
       </g>
     </g>
@@ -220,8 +172,8 @@
   <button id="dinosaurs" type="button" aria-label="Dinosaurios" aria-pressed="false" title="Dinosaurios">
     <img src="arte/estegosaurio.webp" alt="">
   </button>
-  <button id="games-tab" aria-haspopup="dialog">Juegos</button>
-  <a id="map" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Enrique+Rebsamen+1144%2C+Colonia+Del+Valle+Centro%2C+Ciudad+de+M%C3%A9xico">Cómo llegar</a>
+  <button id="games-tab" aria-haspopup="dialog" aria-controls="games">Juegos</button>
+  <button id="map" aria-haspopup="dialog" aria-controls="address">Cómo llegar</button>
 </nav><article class="face front"><div class="card-art" aria-hidden="true"><i></i></div>
 <svg class="illustrations" aria-hidden="true" width="0" height="0">
   <defs>
@@ -323,7 +275,17 @@
   <span class="seal">3</span>
 </div>
 </div></div></section>
-<dialog id="games" aria-labelledby="games-title"><button id="close-games" aria-label="Cerrar juegos">×</button>
+<dialog id="address" closedby="any" aria-labelledby="address-title">
+  <button class="close-dialog" aria-label="Cerrar dirección">×</button>
+  <h2 id="address-title">Dirección</h2>
+  <address>
+    <span>Enrique Rébsamen 1144</span>
+    Colonia Del Valle Centro<br>Ciudad de México
+  </address>
+  <p>Podrás encontrar estacionamiento sobre la calle Enrique Rébsamen o la calle contigua de Heriberto Frías.</p>
+  <a id="google-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Enrique+Rebsamen+1144%2C+Colonia+Del+Valle+Centro%2C+Ciudad+de+M%C3%A9xico">Abrir en Google Maps</a>
+</dialog>
+<dialog id="games" closedby="any" aria-labelledby="games-title"><button id="close-games" class="close-dialog" aria-label="Cerrar juegos">×</button>
 <div class="toy-chest" aria-hidden="true">
   <div class="chest-lid"></div>
   <div class="toys"><img src="arte/juguetero.svg" alt=""></div>

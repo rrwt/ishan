@@ -61,16 +61,25 @@
             const lane = initial ? ((index * 3) % balloonCount + .5) / balloonCount : Math.random();
             const drift = random(.06, .19);
             const phase = random(0, Math.PI * 2);
-            const horizontal = step => {
-                const fraction = Math.max(0, Math.min(1, lane + drift * Math.sin(phase + step)));
-                return 'calc((100vw - var(--size)) * ' + fraction.toFixed(3) + ')';
+            // Stay on one side while passing the card. Let the edge of the
+            // balloon overlap the paper without covering the text or tabs.
+            const horizontal = (step, openSky = false) => {
+                const sway = drift * Math.sin(phase + step);
+                if (openSky) return 'calc((100vw - var(--size)) * ' + (lane + sway).toFixed(3) + ')';
+                const offset = Math.max(0, Math.min(1, Math.abs(2 * lane - 1) + sway));
+                const gap = 'max(12px, var(--gutter) - var(--size)) * ' + offset.toFixed(3);
+                return lane < .5
+                    ? 'calc(var(--gutter) - var(--size) + 12px - ' + gap + ')'
+                    : 'calc(100vw - var(--gutter) - 12px + ' + gap + ')';
             };
             if (motion.matches) {
                 balloon.style.transform = 'translate(' + horizontal(0) + ', ' + random(5, 85) + 'dvh)';
                 return;
             }
-            const frames = [103, 74, 46, 17, -15].map((y, i) => ({
-                transform: 'translate(' + horizontal(i) + ', ' + y + 'dvh) rotate(' + random(-12, 12) + 'deg)',
+            const frames = [103, 82, 55, 30, 10, -15].map((y, i) => ({
+                offset: (103 - y) / 118,
+                transform: 'translate(' + horizontal(i, innerHeight > 550 && (y > 82 || y < 10)) +
+                    ', ' + y + 'dvh) rotate(' + random(-12, 12) + 'deg)',
             }));
             const duration = random(20500, 29000);
             flight = balloon.animate(frames, {
@@ -182,13 +191,12 @@
     const soundboard = 'https://www.myinstants.com/media/sounds/';
     const rocket = clip(soundboard + 'gta-san-andreas-rocket-launcher-sound.mp3', .48, 'sonidos/vuelo.wav');
 
-    const games = document.querySelector('#games');
     let gait;
     let stopHooves;
     function syncHooves() {
         stopHooves?.();
         stopHooves = null;
-        if (gait && audioContext && !document.hidden && !games.open) {
+        if (gait && audioContext && !document.hidden && !document.querySelector('dialog[open]')) {
             stopHooves = playEffect(effects[gait]);
         }
     }
@@ -197,8 +205,10 @@
         syncHooves();
     });
     document.addEventListener('visibilitychange', syncHooves);
-    games.addEventListener('open-games', syncHooves);
-    games.addEventListener('close', syncHooves);
+    for (const dialog of document.querySelectorAll('dialog')) {
+        dialog.addEventListener('dialog-open', syncHooves);
+        dialog.addEventListener('close', syncHooves);
+    }
 
     sky.addEventListener('truck-horn', () => {
         unlockAudio();
@@ -227,7 +237,7 @@
 
     let stopEngine;
     sky.addEventListener('car-horn', () => {
-        if (!document.hidden && !games.open) playEffect(effects.honk);
+        if (!document.hidden && !document.querySelector('dialog[open]')) playEffect(effects.honk);
     });
     sky.addEventListener('engine-rev', () => {
         unlockAudio();

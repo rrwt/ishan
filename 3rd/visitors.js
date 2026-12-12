@@ -85,14 +85,14 @@
         const rig = document.createElement('div');
         rig.className = 'tow-rig';
         sky.append(rig);
-        const truck = visitor('tow-truck', 'Tocar la bocina de la grúa', rig);
+        const truck = visitor('tow-truck', 'Tocar la bocina de Mate', rig);
         truck.innerHTML = '<span aria-hidden="true"></span>';
         // Anchor the cable to the end of the boom and the lifted rear bumper.
         rig.insertAdjacentHTML('beforeend', `
             <svg aria-hidden="true" viewBox="0 0 48 64">
-                <path d="M2 2L34 46Q29 62 42 56L44 50" fill="none"
+                <path d="M2 2L34 40Q29 54 42 48L44 42" fill="none"
                     stroke="#493728" stroke-width="4" stroke-linecap="round"/>
-                <path d="M26 42L34 36 40 44 32 50Z" fill="#da7c2c"/>
+                <path d="M26 36L34 30 40 38 32 44Z" fill="#da7c2c"/>
             </svg>`);
         car.className = 'sky-visitor racer hitched';
         car.removeAttribute('style');
@@ -126,11 +126,8 @@
             if (boosted || !truck.matches(':focus-visible')) distance += speed * seconds;
             const left = sky.clientWidth - distance;
             if (left + width * 1.9 <= 0) return finish();
-            // Both vehicles move together along the grass. The truck artwork
-            // faces left, so its wheel rotation is mirrored too.
             rig.style.translate = left + 'px';
-            truck.style.setProperty('--spin', distance / (width * .08) + 'rad');
-            car.style.setProperty('--spin', -distance / (width * .08) + 'rad');
+            rig.style.setProperty('--spin', -distance / (width * .1) + 'rad');
             requestAnimationFrame(drive);
         }
         drive(last);
@@ -148,39 +145,36 @@
         ], {duration: 560, easing: 'ease-out'}).onfinish = () => puff.remove();
     }
 
-    // The hooves travel backwards during contact and lift on the return swing.
-    // Bend the two leg segments to reach each hoof, including during deceleration.
+    // Trot in diagonal pairs. In the mirrored SVG, planted hooves travel
+    // right relative to the saddle, then lift and swing forward.
     function ponyGait(button) {
         const saddle = button.querySelector('.saddle');
         const shadow = button.querySelector('.pony-shadow');
-        const rider = button.querySelector('.rider');
-        const head = button.querySelector('.pony-head');
-        const reins = button.querySelector('.reins');
-        const legs = [...button.querySelectorAll('.leg')].map((leg, i) => ({
+        const legs = [...button.querySelectorAll('.leg')].map(leg => ({
             leg, joint: leg.lastElementChild, hip: leg.getAttribute('transform'),
-            phase: [0, .35, .16, .52][i], bend: i % 2 ? 1 : -1,
+            back: leg.dataset.joint === 'back', far: !!leg.closest('.far-legs'),
         }));
-        return (stride, pace, nod) => {
-            const bounce = Math.cos(stride * Math.PI * 2);
-            const rise = (bounce * 4 - 2) * pace;
-            saddle.style.transform = `translateY(${-rise}px)`;
-            shadow.style.transform = `scaleX(${1 - .09 * pace * (1 + bounce)})`;
-            rider.style.transform = `rotate(${pace * (4 + bounce * 4)}deg)`;
-            const angle = nod + pace * bounce * 4;
-            head.style.transform = `rotate(${angle}deg)`;
-            const r = angle * Math.PI / 180;
-            const bitX = 128 + 38 * Math.cos(r) + 6 * Math.sin(r);
-            const bitY = 118 + 38 * Math.sin(r) - 6 * Math.cos(r);
-            reins.setAttribute('d', `M${bitX} ${bitY}Q127 ${bitY + 20} 121 89`);
-            for (const {leg, joint, hip, phase, bend} of legs) {
+        return (stride, pace, nod, galloping = false) => {
+            const rise = pace * (galloping
+                ? 8 * (1 - Math.cos(stride * 2 * Math.PI))
+                : 4 * (1 - Math.cos(stride * 4 * Math.PI)));
+            saddle.style.transform = `translateY(${-rise}px) rotate(${-nod * .42}deg)`;
+            shadow.style.transform = `scaleX(${1 - rise * .013})`;
+            for (const {leg, joint, hip, back, far} of legs) {
+                // On departure, the hind feet push off first, followed by
+                // the front feet, with a short delay between each pair.
+                const phase = galloping ? (back ? 0 : .58) + (far ? .12 : 0) : (back === far ? 0 : .5);
                 const t = (stride + phase) % 1;
-                const swing = Math.max(0, (t - .3) / .7);
-                const x = pace * (swing ? -19 * Math.cos(swing * Math.PI) : 19 - t * 126);
-                const y = 48 + rise - pace * 18 * Math.sin(swing * Math.PI);
-                const knee = bend * Math.acos(Math.min(1, (x*x + y*y - 25*25 - 23*23) / (2*25*23)));
-                const thigh = -Math.atan2(x, y) - Math.atan2(23 * Math.sin(knee), 25 + 23 * Math.cos(knee));
-                leg.setAttribute('transform', hip + ` rotate(${thigh * 180 / Math.PI})`);
-                joint.setAttribute('transform', `rotate(${knee * 180 / Math.PI} 0 25)`);
+                const swing = Math.max(0, (t - .4) / .6);
+                const dx = swing ? 41 * Math.cos(swing * Math.PI) : 205 * t - 41;
+                const x = pace * dx + (1 - pace) * (back === far ? -1 : 1) * (far ? 18 : 24);
+                const y = 117 - 8 * pace + rise - pace * 35 * Math.sin(swing * Math.PI);
+                // Both segments measure 60 SVG units. The front knees and
+                // rear hocks flex in opposite directions.
+                const bend = (back ? 1 : -1) * Math.acos(Math.min(1, (x*x + y*y) / 7200 - 1));
+                const angle = -Math.atan2(x, y) - bend / 2;
+                leg.setAttribute('transform', hip + ` rotate(${angle * 180 / Math.PI})`);
+                joint.setAttribute('transform', `rotate(${bend * 180 / Math.PI} 0 60)`);
             }
         };
     }
@@ -213,13 +207,14 @@
     }
 
     function rideBy() {
-        if (astronaut.disabled || document.hidden || document.querySelector('.sending, #games[open]')) {
+        if (astronaut.disabled || document.hidden || document.querySelector('.sending, dialog[open]')) {
             setTimeout(rideBy, 1000);
             return;
         }
-        const cowboy = visitor('cowboy', 'Hacer galopar al caballo del vaquero');
+        const cowboy = visitor('cowboy', 'Hacer galopar a Woody y Tiro al Blanco');
         cowboy.append(document.querySelector('#cowboy-art').content.cloneNode(true));
         const pose = ponyGait(cowboy);
+        pose(0, 0, 0);
         const still = reduced.matches;
         let previous = performance.now();
         let x = -cowboy.offsetWidth;
@@ -228,7 +223,7 @@
         let called;
         let speed = 0;
         let dustAt = 0;
-        let headAngle = 0;
+        let lean = 0;
         let gait = null;
         function setGait(next) {
             if (gait === next) return;
@@ -276,13 +271,13 @@
             previous = now;
             const width = cowboy.offsetWidth;
             const stop = restingPlace();
-            const cruise = Math.max(width * 1.1, (sky.clientWidth + width) / 9);
+            const cruise = Math.max(width * 1.5, (sky.clientWidth + width) / 9);
             const elapsed = stopTime ? (now - stopTime) / 1000 : 0;
             let nod = 0;
             if (called) {
                 const t = (now - called) / 1000;
                 if (gait === 'gallop') {
-                    const fast = Math.max(cruise * 1.85, Math.min(width * 2.65, sky.clientWidth * .43));
+                    const fast = Math.max(cruise * 1.85, Math.min(width * 3.6, sky.clientWidth * .43));
                     speed += (fast - speed) * (1 - Math.exp(-5 * dt));
                 }
                 nod = -13 * Math.sin(Math.PI * Math.min(1, t / 1.4));
@@ -302,16 +297,16 @@
                 speed = 0;
                 if (elapsed > 2.65 && elapsed < 4.65) {
                     const dip = Math.min(1, elapsed - 2.65, 4.65 - elapsed);
-                    nod = (57 + Math.sin(elapsed * 17) * 2.5) * Math.sin(dip * Math.PI / 2);
+                    nod = (7 + Math.sin(elapsed * 12) * 1.5) * Math.sin(dip * Math.PI / 2);
                 }
             }
             x += speed * dt;
             if (x >= sky.clientWidth) return finish();
             cowboy.style.translate = x + 'px';
-            stride += speed * dt / (width * .63);
+            stride += speed * dt / (width * .745);
             if (!called) setGait(speed > 0 ? 'trot' : null);
-            headAngle += (nod - headAngle) * (1 - Math.exp(-10 * dt));
-            pose(stride, Math.min(1, speed / cruise), headAngle);
+            lean += (nod - lean) * (1 - Math.exp(-10 * dt));
+            pose(stride, Math.min(1, speed / cruise), lean, gait === 'gallop');
             if (!called && elapsed >= 5.3) {
                 parked = true;
                 addEventListener('resize', park);
@@ -327,7 +322,7 @@
     }
 
     function raceCar() {
-        const car = visitor('racer', 'Acelerar el coche de carreras');
+        const car = visitor('racer', 'Acelerar a Rayo McQueen');
         car.innerHTML = '<span aria-hidden="true"></span>';
         const still = reduced.matches;
         let x = -car.offsetWidth;
@@ -379,7 +374,7 @@
             }
             if (x >= innerWidth) return finish();
             car.style.translate = x + 'px';
-            car.style.setProperty('--spin', x / (width * .1) + 'rad');
+            car.style.setProperty('--spin', x / (width * .11) + 'rad');
             requestAnimationFrame(drive);
         }
         const parked = still ? setTimeout(finish, 11000) : null;
@@ -402,7 +397,7 @@
     const astronaut = document.querySelector('#astronaut');
     const plane = document.querySelector('.biplane');
     function flyPlane() {
-        if (reduced.matches || astronaut.disabled || document.querySelector('.sending, #games[open]')) return;
+        if (reduced.matches || astronaut.disabled || document.querySelector('.sending, dialog[open]')) return;
         plane.style.setProperty('--crossing', Math.max(10, (innerWidth + plane.offsetWidth + 300) / 95) + 's');
         plane.classList.add('flying');
     }
@@ -466,25 +461,43 @@
         else raceCar();
     }
 
-    // A planted boot travels backwards relative to the body for half a stride.
-    // The second boot is drawn inside a mirrored group.
-    function createWalkCycle() {
-        const pilot = astronaut.querySelector('.pilot');
-        const boots = astronaut.querySelectorAll('.boot-left,.boot-right');
-        const arms = astronaut.querySelectorAll('.arm-left,.arm-right');
-        return (phase, stride) => {
-            const swing = Math.sin(phase * 2 * Math.PI);
-            const offset = (phase < .5 ? phase - .25 : .75 - phase) * stride;
-            boots[0].setAttribute('transform', `translate(${offset} ${Math.min(0, swing * 8)})`);
-            boots[1].setAttribute('transform', `translate(${offset} ${Math.min(0, -swing * 8)})`);
-            pilot.setAttribute('transform', `translate(0 ${-Math.abs(swing) * 2})`);
-            for (const arm of arms) arm.style.transform = stride ? `rotate(${-offset * 1.5}deg)` : '';
-        };
+    const pilot = astronaut.querySelector('.pilot');
+    const leftBoot = astronaut.querySelector('.boot-left');
+    const rightBoot = astronaut.querySelector('.boot-right');
+    function step(phase, stride) {
+        const swing = Math.sin(phase * Math.PI * 2);
+        const angle = swing * stride * .28;
+        leftBoot.setAttribute('transform', `rotate(${angle} 74 139)`);
+        rightBoot.setAttribute('transform', `rotate(${-angle} 108 140)`);
+        pilot.setAttribute('transform', `translate(0 ${-Math.abs(swing) * 2})`);
     }
 
-    const step = createWalkCycle();
+    let waveTimer;
+    function scheduleWave() {
+        clearTimeout(waveTimer);
+        if (reduced.matches || document.hidden || astronaut.disabled) return;
+        waveTimer = setTimeout(() => {
+            if (astronaut.dataset.stage === 'ready' && !document.querySelector('.sending, dialog[open]')) {
+                astronaut.dataset.stage = 'wave';
+            }
+            scheduleWave();
+        }, random(7000, 10000));
+    }
+    astronaut.querySelector('.glove').addEventListener('animationend', () => {
+        if (!astronaut.disabled && astronaut.dataset.stage === 'wave') astronaut.dataset.stage = 'ready';
+    });
+    function resumeIdle() {
+        if (!astronaut.disabled) astronaut.dataset.stage = 'ready';
+        scheduleWave();
+    }
+    reduced.addEventListener('change', resumeIdle);
+    document.addEventListener('visibilitychange', resumeIdle);
+    scheduleWave();
+
     astronaut.addEventListener('click', event => {
         if (astronaut.disabled) return;
+        clearTimeout(waveTimer);
+        astronaut.dataset.stage = 'ready';
         const keyboard = event.detail === 0;
         const still = reduced.matches;
         const countdown = still ? 0 : 1050;
@@ -516,6 +529,7 @@
             astronaut.style.removeProperty('transform');
             astronaut.disabled = false;
             sky.append(astronaut);
+            scheduleWave();
             if (keyboard && document.activeElement === document.body) astronaut.focus({preventScroll: true});
         }
         astronaut.disabled = true;

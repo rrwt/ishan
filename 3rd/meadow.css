@@ -1,4 +1,13 @@
+/* Share a stacking context across the card, meadow and airborne characters.
+   The paper stays at auto and the modal dialog uses the browser's top layer. */
+:root {
+    --sky-layer: 1;
+    --buzz-layer: 2;
+    --woody-layer: 3;
+    --cars-layer: 4;
+}
 .meadow {
+    z-index: -1;
     position: fixed; inset: 0; overflow: hidden; pointer-events: none;
     background:
         radial-gradient(ellipse at 80% 12%, #fffdeb57, transparent 49%),
@@ -28,8 +37,10 @@
     border: 0; padding: 0; background: transparent; min-width: 44px; min-height: 44px;
     cursor: pointer; pointer-events: auto; touch-action: manipulation;
 }
-.balloon-sky { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; }
+.balloon-sky { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
 .sky-balloon {
+    z-index: var(--sky-layer);
+    --gutter: calc((100vw - var(--card-width)) / 2);
     position: absolute; left: 0; top: 0; width: var(--size); height: calc(var(--size) * 1.18);
     border-radius: 48%; will-change: transform;
 }
@@ -63,7 +74,7 @@
 }
 .pop-confetti:nth-child(even) { width:6px; height:6px; border-radius:50%; }
 
-.sky-visitor { position:absolute; left:0; top:0; z-index:2; width:46px; height:46px; }
+.sky-visitor { position:absolute; left:0; top:0; z-index:var(--sky-layer); width:46px; height:46px; }
 
 .sky-visitor.bubbles::before,.sky-visitor.bubbles::after,.bubbles i {
     content:""; position:absolute; border-radius:50%; border:1px solid #89bdcc;
@@ -111,56 +122,53 @@
 
 .sky-visitor.racer {
     top: auto; bottom: calc(1.2vh + env(safe-area-inset-bottom));
-    width: clamp(92px, 12vw, 138px); aspect-ratio: 180/82; height: auto;
-    z-index: 3;
+    width: clamp(92px, 12vw, 138px); aspect-ratio: 384/174; height: auto;
+    z-index: var(--cars-layer);
 }
 :is(.racer, .tow-truck) span {
-    position: absolute; inset: auto 0 0; aspect-ratio: 180/82;
-    background: url("arte/coche.svg") center / contain no-repeat;
-    transform-origin: 22% 75%;
+    position: absolute; inset: auto 0 0; aspect-ratio: 384/174;
+    background: url("arte/visitantes/mcqueen.webp") center / contain no-repeat;
+    transform-origin: 10% 78%;
+    filter: drop-shadow(0 2px 1px #52312038);
 }
-:is(.racer, .tow-truck) span::before, :is(.racer, .tow-truck) span::after {
-    content: ""; position: absolute; width: 20%; aspect-ratio: 1;
-    left: 11.67%; top: 53.65%; border-radius: 50%;
-    transform: rotate(var(--spin, 0rad));
-    background: radial-gradient(circle, #ae3330 0 15%, transparent 17% 37%, #f9cd80 39% 49%, #423937 51% 66%, #2c292b 68%),
-        repeating-conic-gradient(#fff2d3 0 32deg, #855d48 32deg 72deg);
+/* Turn the highlights inside the elliptical rims painted on each vehicle. */
+:is(.racer,.tow-truck) span::before, :is(.racer,.tow-truck) span::after {
+    content:""; position:absolute; width:16%; aspect-ratio:1;
+    left:9%; top:61%; transform:translate(-50%,-50%) scaleX(.34) rotate(var(--spin,0rad));
+    border-radius:50%; background:repeating-conic-gradient(#ffdea055 0 20deg,transparent 23deg 90deg);
+    mask:radial-gradient(transparent 38%,#000 42% 61%,transparent 65%);
 }
-:is(.racer, .tow-truck) span::after { left: 68.33%; }
+.racer span::after { left:44%; top:73%; }
+.tow-truck span::before, .tow-truck span::after { left:36%; top:83%; width:15%; }
+.tow-truck span::after { left:72%; top:78%; }
+.hitched span::before { --spin:0rad; }
 .racer.speeding span { animation: rev .54s ease-out; }
 @keyframes rev { 28% { transform: rotate(-6deg); } 75% { transform: rotate(1deg); } }
 .tow-rig {
     position: absolute; bottom: calc(4px + env(safe-area-inset-bottom)); left: 0;
-    width: clamp(104px, min(13vw, 18vh), 150px); aspect-ratio: 212/112; z-index: 3;
+    width: clamp(104px, min(13vw, 18vh), 150px); aspect-ratio: 392/291; z-index: var(--cars-layer);
 }
-.sky-visitor.tow-truck { width: 100%; height: 100%; scale: -1 1; }
+.sky-visitor.tow-truck { width: 100%; height: 100%; }
 .tow-rig .hitched {
-    width: 80%; min-height: 0; bottom: 0; left: 105%; pointer-events: none;
-    rotate: 8deg; transform-origin: 78% 96%;
+    width: 85%; min-height: 0; bottom: 0; left: 105%; pointer-events: none;
+    rotate: 10deg; transform-origin: 50% 96%;
 }
-.hitched span::before { transform: none; }
-.tow-truck span { aspect-ratio: 212/112; background-image: url("arte/grua.svg"); }
-.tow-truck span::before, .tow-truck span::after {
-    width: 16%; left: 20.3%; top: 65.2%;
-    background: radial-gradient(circle, #583326 0 15%, transparent 17% 36%, #b38a60 38% 49%, #3d3430 51% 66%, #271f1d 68%),
-        repeating-conic-gradient(#c6ab86 0 32deg, #76452b 32deg 72deg);
-}
-.tow-truck span::after { left: 71.7%; }
+.tow-truck span { aspect-ratio: 392/291; background-image: url("arte/visitantes/mate.webp"); }
 .tow-rig svg {
-    position: absolute; width: 22.64%; top: 13%; left: 91.5%; z-index: 4;
+    position: absolute; width: 26%; top: 37%; left: 88%; z-index: 4;
 }
 .road-dust {
-    position: absolute; z-index: 2; pointer-events: none;
+    position: absolute; z-index: var(--buzz-layer); pointer-events: none;
     bottom: calc(max(1.2vh, env(safe-area-inset-bottom)) + 6px);
     width: 13px; height: 11px; border-radius: 50%; background: #fff0cb;
 }
 #astronaut {
     position: absolute; left: clamp(6px, 4vw, 5rem);
     bottom: calc(clamp(37px, 6vh, 64px) + env(safe-area-inset-bottom));
-    width: clamp(62px, 10vmin, 82px); aspect-ratio: 1; z-index: 4;
+    width: clamp(62px, 10vmin, 82px); aspect-ratio: 1; z-index: var(--buzz-layer);
     border: 0; padding: 0; background: none; overflow: visible;
 }
-#astronaut:disabled { position: fixed; pointer-events: none; z-index: 6; opacity: 1; }
+#astronaut:disabled { position: fixed; pointer-events: none; opacity: 1; }
 #astronaut svg { display: block; width: 100%; overflow: visible; pointer-events: none; }
 #astronaut::before {
     content: ""; position: absolute; inset: 91% 20% -2%; background: #55402737;
@@ -168,22 +176,19 @@
 }
 #astronaut:is([data-stage="launch"],[data-stage="floating"])::before { display:none; }
 #astronaut .canopy { transform-origin: 50px 59px; transform: scale(0); }
-#astronaut .wing-pack { transform-origin: 50px 58px; transform: scaleX(.34); transition: transform .35s; }
-#astronaut .jet { display: none; transform-origin: 50px 72px; }
-#astronaut :is(.arm-left,.arm-right) { transform-origin: 33px 59px; }
-#astronaut .pilot { transform-origin: 50px 96px; }
-#astronaut:is([data-stage="countdown"],[data-stage="launch"]) .wing-pack { transform: scaleX(1); }
+#astronaut .pilot { transform-origin: 50px 96px; filter:drop-shadow(0 2px 1px #27224342); }
+#astronaut .pilot > * { display:none; }
+#astronaut:is([data-stage="ready"],[data-stage="countdown"],[data-stage="landed"],[data-stage="walking"]) .standing,
+#astronaut[data-stage="wave"] .saluting,
+#astronaut[data-stage="launch"] .flying-pilot,
+#astronaut[data-stage="floating"] .descending { display:block; }
 #astronaut[data-stage="countdown"] .pilot { animation: crouch 1.05s ease-in both; }
-#astronaut[data-stage="launch"] .jet { display: block; animation: thrust .12s linear infinite alternate; }
-#astronaut[data-stage="launch"] .arm-right { transform: rotate(139deg); }
 #astronaut[data-stage="floating"] .canopy { animation: inflate .54s ease-out both; }
-#astronaut[data-stage="floating"] :is(.arm-left,.arm-right) { transform: rotate(103deg); }
 #astronaut[data-stage="landed"] .canopy { animation: pack .6s ease-in both; }
 #astronaut[data-stage="landed"] .pilot { animation: touchdown .48s ease-out; }
-#astronaut[data-stage="walking"] .faceplate { transform: translateX(-4px); }
-#astronaut[data-stage="wave"] .arm-right { animation: salute .85s ease-in-out; }
+#astronaut[data-stage="walking"] .standing { transform:translateX(100px) scaleX(-1); }
+#astronaut[data-stage="wave"] .glove { transform-origin: 29px 89px; animation: salute .9s ease-in-out; }
 @keyframes crouch { 85% { transform: scaleY(.85); } }
-@keyframes thrust { to { transform: scaleY(1.4); } }
 @keyframes inflate {
     from { transform: scale(.06,.2); }
     70% { transform: scale(1.06,.96); }
@@ -192,18 +197,18 @@
 @keyframes pack { from { transform: scale(1); } to { transform: scale(0); } }
 @keyframes touchdown { 25% { transform: scale(1.07,.78); } 65% { transform: scale(.98,1.04); } }
 @keyframes salute {
-    20%,55% { transform: rotate(126deg); }
-    38%,75% { transform: rotate(99deg); }
+    18%,56% { transform:rotate(-24deg); }
+    37%,75% { transform:rotate(15deg); }
 }
 canvas.firework-sparks {
-    position: fixed; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none;
+    position: fixed; inset: 0; z-index: var(--buzz-layer); width: 100%; height: 100%; pointer-events: none;
 }
 @media (prefers-reduced-motion: reduce) {
     .insect i { animation: none; transform: scaleX(var(--mirror, 1)); }
 }
 
 #daylight {
-    position:fixed; z-index:3; top:max(2.2%, env(safe-area-inset-top));
+    position:fixed; z-index:var(--buzz-layer); top:max(2.2%, env(safe-area-inset-top));
     border:0; padding:0; background:none; touch-action:manipulation;
     right:max(9%, env(safe-area-inset-right)); width:clamp(54px,9vmin,96px);
     aspect-ratio:1; border-radius:50%;
@@ -223,21 +228,23 @@ canvas.firework-sparks {
         linear-gradient(#14244d, #394f83 52%, #887ead 86%, #f0ae94);
     transition:opacity .8s;
 }
-.meadow::before, .meadow::after, .grassland { transition:filter .8s; }
+.meadow::before, .meadow::after, .grassland, .pasture { transition:filter .8s; }
 .night .night-sky { opacity:1; }
 .night .meadow::before, .night .meadow::after { filter:brightness(.72) opacity(.23); }
-.night .grassland { filter:brightness(.75) hue-rotate(28deg); }
+.night .grassland, .night .pasture { filter:brightness(.75) hue-rotate(28deg); }
 @media(max-width:410px) and (max-height:700px), (max-height:460px) {
     #daylight { right:3%; }
 }
 @media(prefers-reduced-motion:reduce) {
-    #daylight svg, .night-sky, .meadow::before, .meadow::after, .grassland {
+    #daylight svg, .night-sky, .meadow::before, .meadow::after, .grassland, .pasture {
         transition:none;
     }
 }
-.grassland {
+.grassland, .pasture {
     position:absolute; inset:auto 0 0;
     height:calc(clamp(82px, 12vh, 128px) + env(safe-area-inset-bottom));
+}
+.grassland {
     background:linear-gradient(transparent 50%,#98bc77 50%);
 }
 .track { position:absolute; width:100%; height:calc(100% - env(safe-area-inset-bottom)); }
@@ -247,7 +254,7 @@ canvas.firework-sparks {
 }
 .biplane {
     position:absolute; top:clamp(0px, 5vh, 46px); left:0; width:clamp(84px,12vmin,130px);
-    z-index:2; pointer-events:none; visibility:hidden;
+    z-index:var(--sky-layer); pointer-events:none; visibility:hidden;
     filter:drop-shadow(0 3px 2px #5d462821); transition:opacity .45s;
 }
 .biplane svg { display:block; }
@@ -280,7 +287,7 @@ canvas.firework-sparks {
     from { transform:translateY(-5px) rotate(-2deg); }
     to { transform:translateY(9px) rotate(2deg); }
 }
-body:has(.sending, #astronaut:disabled, #games[open]) .biplane { opacity:0; }
+body:has(.sending, #astronaut:disabled, dialog[open]) .biplane { opacity:0; }
 @media(max-height:550px) {
     .biplane {top:0; width:68px;}
     #daylight {right:3%; width:44px;}
@@ -291,44 +298,30 @@ body:has(.sending, #astronaut:disabled, #games[open]) .biplane { opacity:0; }
 }
 
 .sky-visitor.cowboy {
-    top:auto; bottom:calc(clamp(33px,5vh,53px) + env(safe-area-inset-bottom)); z-index:3;
-    width:clamp(74px,14vh,150px); height:auto; aspect-ratio:200/186;
+    top:auto; bottom:calc(clamp(33px,5vh,53px) + env(safe-area-inset-bottom)); z-index:var(--woody-layer);
+    width:clamp(45.9px,8.5vh,94.35px); height:auto; aspect-ratio:275/357;
 }
 @media(max-height:550px) {
-    .sky-visitor.cowboy { width:min(74px, 14vw); bottom:calc(4px + env(safe-area-inset-bottom)); }
+    .sky-visitor.cowboy { width:min(45.9px, 11.9vw); bottom:calc(4px + env(safe-area-inset-bottom)); }
 }
 .cowboy svg { display:block; width:100%; overflow:visible; }
-.cowboy .far-legs { filter:brightness(.79); }
-.cowboy .greeting { transform-origin:67px 78px; transform:rotate(-127deg); }
-.cowboy .hat { transform-origin:105px 34px; }
-.cowboy .pony-head { transform-origin:128px 118px; }
-.cowboy .tail { transform-origin:51px 110px; }
-.cowboy .rider { transform-origin:83px 99px; }
-.cowboy .pony-shadow { transform-origin:98px 179px; }
+.cowboy .saddle { transform-origin:131px 218px; }
+.cowboy .far-legs { filter:brightness(.76); }
+.cowboy .tail { transform-origin:223px 178px; }
+.cowboy .hat { transform-origin:119px 31px; }
+.cowboy .pony-shadow { transform-origin:162px 349px; }
 @media(prefers-reduced-motion:no-preference) {
-    .cowboy.greeting-guest .greeting { animation:wave-hello 2.65s ease-in-out both; }
-    .cowboy.greeting-guest .hat { animation:tip-hat 2.65s ease-in-out both; }
-    .cowboy .tail { animation:swish .88s ease-in-out infinite alternate; }
-    .cowboy.departing .greeting { animation:cheer .95s ease-in-out; }
+    .cowboy .tail { animation:swish .66s ease-in-out infinite alternate; }
+    .cowboy.greeting-guest .hat { animation:tip-hat .8s ease-in-out 3; }
+    .cowboy.departing .hat { animation:tip-hat .48s ease-in-out 2; }
 }
-@keyframes wave-hello {
-    15%,39% { transform:rotate(8deg); }
-    24%,30% { transform:rotate(17deg); }
-    52%,74% { transform:rotate(-21deg); }
-    63%,85% { transform:rotate(2deg); }
-}
+@keyframes swish { from { transform:rotate(6deg); } to { transform:rotate(-16deg); } }
 @keyframes tip-hat {
-    15%,39% { transform:none; }
-    24%,30% { transform:rotate(10deg) translateY(-2px); }
+    30% { transform:rotate(21deg); }
+    70% { transform:rotate(-12deg); }
 }
-@keyframes cheer {
-    28%,70% { transform:rotate(-8deg); }
-    50% { transform:rotate(9deg); }
-}
-@keyframes swish { from { transform:rotate(-5deg); } to { transform:rotate(14deg); } }
 
-/* Pasture sits between the rolling hills and the sign, behind the road visitors. */
-.pasture { position:absolute; inset:0; }
+.pasture { z-index:var(--sky-layer); }
 .grazer {
     position:absolute; bottom:71%; width:clamp(68px,10vmin,106px);
     aspect-ratio:300/177; --art:url("arte/estegosaurio.webp");
@@ -361,7 +354,7 @@ body:has(.sending, #astronaut:disabled, #games[open]) .biplane { opacity:0; }
 .triceratops .tuft { right:1%; }
 .balloon-flier {
     --art:url("arte/pterodactilo.webp"); width:clamp(46px,6.8vmin,76px); aspect-ratio:340/169;
-    position:absolute; top:0; left:0; z-index:1; pointer-events:none;
+    position:absolute; top:0; left:0; z-index:var(--sky-layer); pointer-events:none;
 }
 .balloon-flier .wing { clip-path:polygon(0 0,43% 0,57% 50%,30% 83%,0 72%); transform-origin:45% 67%; }
 .balloon-flier .body { clip-path:polygon(43% 0,100% 0,100% 100%,0 100%,0 71%,29% 79%,55% 48%); }
@@ -385,7 +378,7 @@ body:has(.sending, #astronaut:disabled, #games[open]) .biplane { opacity:0; }
 @keyframes crop { 43%,72% { transform:scaleY(.68) rotate(-8deg); } }
 @keyframes glide { to { transform:scaleY(.32) rotate(-8deg); } }
 @media(max-height:550px) {
-    .pasture:not(:empty)::before {
+    body:has(.pasture:not(:empty)) .grassland::before {
         content:""; position:absolute; inset:-35px -5% 30%;
         background:#b2d19a; border-radius:50% 50% 0 0;
     }

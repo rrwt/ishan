@@ -57,17 +57,34 @@ async function turnPage(reply) {
 displayLetter(location.hash === '#rsvp' && !confirmed);
 $('#flip-back').onclick = () => turnPage(false);
 $('#open-rsvp').onclick = () => turnPage(true);
-function openGames() {
+function openDialog(dialog) {
     if (sending) return;
-    games.showModal();
-    games.dispatchEvent(new Event('open-games'));
+    dialog.showModal();
+    dialog.dispatchEvent(new Event('dialog-open'));
 }
-$('#games-tab').onclick = openGames;
-$('#close-games').onclick = () => games.close();
-games.addEventListener('close', () => {
-    if (activeGame) chooseGame('');
-    $('#games-tab').focus();
-});
+for (const tab of document.querySelectorAll('.card-tabs [aria-haspopup="dialog"]')) {
+    const dialog = document.getElementById(tab.getAttribute('aria-controls'));
+    tab.onclick = () => openDialog(dialog);
+    dialog.querySelector('.close-dialog').onclick = () => dialog.close();
+    dialog.addEventListener('close', () => {
+        if (dialog === games && activeGame) chooseGame('');
+        tab.focus({preventScroll:true});
+    });
+
+    // Older browsers send backdrop clicks to the dialog itself, just like padding.
+    if ('closedBy' in dialog) continue;
+    function outsideFrame(event) {
+        if (event.target !== dialog) return false;
+        const {left, right, top, bottom} = dialog.getBoundingClientRect();
+        return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+    }
+    let pressedOutside = false;
+    dialog.addEventListener('pointerdown', event => { pressedOutside = outsideFrame(event); });
+    dialog.addEventListener('click', event => {
+        if (pressedOutside && outsideFrame(event)) dialog.close();
+        pressedOutside = false;
+    });
+}
 const destination = form.getAttribute('action');
 function trailToMoon(delivery) {
     let last = 0;
@@ -275,4 +292,4 @@ function chooseGame(id) {
 }
 document.querySelectorAll('[data-game]').forEach(button => button.onclick = () => chooseGame(button.dataset.game));
 $('#change').onclick = () => chooseGame('');
-if (['#juguetes', '#games'].includes(location.hash)) openGames();
+if (['#juguetes', '#games'].includes(location.hash)) openDialog(games);
