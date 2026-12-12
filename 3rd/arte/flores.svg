@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90">
+  <defs>
+    <g id="daisy">
+      <path fill="#fffbe1" d="M0 -4C-10 -23 10 -23 4 -5C20 -16 22 3 5 2C23 15 2 20 1 5C-6 25 -20 10 -5 2C-24 4 -17 -14 0 -4"/>
+      <circle r="5" fill="#f0af37"/>
+    </g>
+    <g id="poppy">
+      <path fill="#cd5941" d="M0 0C-30 -7 -15 -34 -5 -20Q5 -39 9 -17C28 -26 16 0 0 0"/>
+      <path fill="#e9935a" d="M-3 0Q-9 -25 4 -23Q11 -22 1 0Z"/>
+    </g>
+  </defs>
+  <path d="M28 88L30 35M72 90Q50 53 57 28M79 87L102 47M114 88Q117 74 133 61" stroke="#63854b" stroke-width="3" fill="none"/>
+  <path fill="#678e50" d="M18 88Q12 80 4 63L28 79Q10 76 11 49Q26 57 29 72Q29 52 47 51L33 81Q47 68 60 72L40 87ZM64 85Q57 70 48 62Q58 60 67 71Q48 66 44 39L59 52Q60 34 79 33Q75 42 62 52L71 78Q72 60 89 55L79 87ZM92 86Q106 60 115 59L104 81L127 72L112 88Q130 72 149 75L136 88Z"/>
+  <use href="#daisy" transform="translate(29 33) rotate(12)"/>
+  <use href="#poppy" transform="translate(57 31) rotate(-14)"/>
+  <use href="#poppy" transform="translate(101 53) rotate(16) scale(.77)"/>
+  <use href="#daisy" transform="translate(133 61) scale(.62)"/>
+</svg>

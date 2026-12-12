@@ -1,44 +1,21 @@
-# 🎂 Ishan's Birthday Invitations
+# Ishan's Birthday Invitations
 
-A collection of birthday party invitations for Ishan, one for each year!
+The GitHub Pages site redirects its base URL to the third birthday invitation at `./3rd/`. The second birthday invitation remains available at `./2nd/`.
 
-## 📝 Adding a New Year
+## Preview
 
-1. Create a new folder:
-   ```bash
-   mkdir 3rd
-   ```
-
-2. Copy `index.html` and `config.js` from previous year:
-   ```bash
-   cp 2nd/index.html 3rd/
-   cp 2nd/config.js 3rd/
-   cp 2nd/favicon.svg 3rd/
-   ```
-
-3. Update `3rd/config.js` with new dates and age:
-   ```javascript
-   const CONFIG = {
-       child: {
-           name: 'ISHAN',
-           age: 3,
-           ageText: 'TRES',
-       },
-       dates: {
-           birthdayMoment: new Date('2026-12-31T12:38:00'),
-           partyStart: new Date('2027-01-XX...'),
-           partyEnd: new Date('2027-01-XX...'),
-       },
-       ordinal: 'tercer',
-       // ... update venue, partyTime as needed
-   };
-   ```
-
-4. Update root `index.html` redirect
-
-## 🧪 Local Preview
+From the repository root, run:
 
 ```bash
 python3 -m http.server 3000
-# Open http://localhost:3000
 ```
+
+Open [the site root](http://localhost:3000/) to follow the redirect to the current invitation. It uses plain HTML, CSS, and JavaScript, with no build or install step.
+
+## Launch the third birthday
+
+1. Update the date and local time on the invitation in the RSVP section of `3rd/index.html` after confirming the schedule. In the map section, check the directions button on a phone.
+2. Create a Formspree form and verify the email recipient or enable the WhatsApp notification and verify the phone number. The public form endpoint is safe to use as the form action. Leave recipient details in the Formspree dashboard.
+3. In the same RSVP section, set the form's `action` to the Formspree endpoint, remove `disabled` from the submit button, and clear the text inside `rsvp-status`. Send a test RSVP and check that the recipient receives both the name and headcount.
+4. If the site uses a different domain, update the absolute `og:image` URL in both `index.html` and `3rd/index.html`.
+5. Publish the repository root through the existing GitHub Pages setup. Open the deployed link on a phone and confirm navigation, directions, and form delivery.
