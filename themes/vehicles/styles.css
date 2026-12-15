@@ -1,3 +1,5 @@
+[hidden] { display: none !important; }
+.location-card .secondary { white-space: pre-line; }
 :root {
     --construction-yellow: #FFD93D;
     --construction-orange: #FF8C00;
@@ -320,7 +322,7 @@ body {
 }
 
 .title .name::after {
-    content: 'ISHAN';
+    content: attr(data-name);
     position: absolute;
     left: 0;
     top: 0;
@@ -497,7 +499,6 @@ body {
     margin-bottom: 10px;
 }
 
-.game-instruction { color: #666; margin-bottom: 20px; }
 
 .vehicle-grid {
     display: grid;
@@ -593,8 +594,6 @@ body {
     box-shadow: 0 5px 20px rgba(76, 175, 80, 0.4);
 }
 
-.rsvp-btn.no { background: var(--construction-yellow); color: var(--road-dark); }
-.rsvp-btn.no:hover { background: #FFC107; transform: scale(1.05); }
 .btn-emoji { font-size: 1.5rem; }
 
 

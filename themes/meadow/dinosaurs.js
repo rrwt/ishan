@@ -1,9 +1,10 @@
-(() => {
+import {reduced} from '../../shared/browser.js';
+import {sky} from './scene.js';
+
+export function setupDinosaurs() {
     const toggle = document.querySelector('#dinosaurs');
     const pasture = document.querySelector('.pasture');
-    const sky = document.querySelector('.balloon-sky');
     const card = document.querySelector('.card');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
     function sprite(parent, kind, parts) {
         const animal = document.createElement('div');
@@ -175,4 +176,4 @@
         stop();
         stop = start();
     });
-})();
+}

@@ -1,6 +1,31 @@
 <!doctype html>
-<html lang="es-MX" class="night"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14244d"><link rel="preload" as="font" type="font/ttf" href="fonts/PatrickHand-Regular.ttf" crossorigin><link rel="preload" as="font" type="font/ttf" href="fonts/DynaPuff-Bold.ttf" crossorigin><title>Ishan cumple tres</title><meta property="og:image" content="https://rrwt.github.io/ishan/3rd/portada-v2.png"><link rel="stylesheet" href="meadow.css"><link rel="stylesheet" href="invitation.css"><script src="meadow.js" defer></script><script src="dinosaurs.js" defer></script><script src="visitors.js" defer></script><script src="matching.js" defer></script><script src="invitation.js" defer></script></head>
+<!-- Generated from events.json and templates by node scripts/render.mjs -->
+<html lang="es-MX" class="night">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ishan cumple tres</title>
+    <meta name="description" content="¡Te invito a mi cumpleaños! Domingo 3 de enero de 2027 de 12:00 p. m. a 5:00 p. m.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ishan cumple tres">
+    <meta property="og:description" content="¡Te invito a mi cumpleaños! Domingo 3 de enero de 2027 de 12:00 p. m. a 5:00 p. m.">
+    <meta property="og:image" content="https://rrwt.github.io/ishan/3rd/portada-v2.png">
+    <link rel="icon" type="image/svg+xml" href="../themes/meadow/arte/coche.svg">
+    <meta name="theme-color" content="#14244d">
+    <link rel="preload" as="font" type="font/ttf" href="../themes/meadow/fonts/PatrickHand-Regular.ttf" crossorigin>
+    <link rel="preload" as="font" type="font/ttf" href="../themes/meadow/fonts/DynaPuff-Bold.ttf" crossorigin>
+    <link rel="stylesheet" href="../themes/meadow/meadow.css">
+    <link rel="stylesheet" href="../themes/meadow/invitation.css">
+    <script type="module" src="../themes/meadow/main.js"></script>
+</head>
 <body>
+<button id="sound-toggle" type="button" aria-label="Sonido" aria-pressed="true">
+  <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12H9L16 6V26L9 20H4Z" fill="currentColor"/>
+    <path class="sound-on" d="M21 12Q25 16 21 20M25 8Q33 16 25 24"/>
+    <path class="sound-off" d="M21 12L29 20M29 12L21 20"/>
+  </svg>
+</button>
 <button id="daylight" type="button" aria-label="Cambiar al día">
   <svg class="sun" viewBox="0 0 100 100" aria-hidden="true">
     <defs>
@@ -58,7 +83,7 @@
 <div class="balloon-sky" role="group" aria-label="Juguetes y globos">
   <div class="pasture" aria-hidden="true"></div>
   <div class="biplane" aria-hidden="true">
-    <div class="pennant">¡<span class="ishan">Ishan</span> cumple 3!</div>
+    <div class="pennant">¡<span class="honoree">Ishan</span> cumple 3!</div>
     <svg viewBox="0 0 150 86">
       <defs>
         <linearGradient id="maple" x2="0" y2="1">
@@ -79,12 +104,12 @@
       </g>
     </svg>
   </div>
-<!-- Clip art from DisneyClips.com. See arte/visitantes/README.md for sources. -->
+<!-- Clip art from DisneyClips.com. See ../themes/meadow/arte/visitantes/README.md for sources. -->
 <button id="astronaut" type="button" aria-label="Lanzar a Buzz Lightyear" data-stage="ready">
   <svg viewBox="0 0 100 100" aria-hidden="true">
     <defs>
-      <image id="buzz-standing" width="170" height="253" href="arte/visitantes/buzz.webp"/>
-      <image id="buzz-waving" width="209" height="287" href="arte/visitantes/saludo.webp"/>
+      <image id="buzz-standing" width="170" height="253" href="../themes/meadow/arte/visitantes/buzz.webp"/>
+      <image id="buzz-waving" width="209" height="287" href="../themes/meadow/arte/visitantes/saludo.webp"/>
       <clipPath id="suit-top"><path d="M0 0H170V140H122L91 157 60 144H0Z"/></clipPath>
       <clipPath id="suit-left"><path d="M0 133H72L89 144 80 202V253H0Z"/></clipPath>
       <clipPath id="suit-right"><path d="M94 137L130 134H170V253H88L100 185Z"/></clipPath>
@@ -110,8 +135,8 @@
         <use class="glove" href="#buzz-waving" clip-path="url(#greeting-arm)"/>
       </g>
       <image class="flying-pilot" x="-10" y="10" width="120" height="79"
-             transform="rotate(-65 50 50) translate(100 0) scale(-1 1)" href="arte/visitantes/vuelo.webp"/>
-      <image class="descending" x="14" width="72" height="99" href="arte/visitantes/paracaidas.webp"/>
+             transform="rotate(-65 50 50) translate(100 0) scale(-1 1)" href="../themes/meadow/arte/visitantes/vuelo.webp"/>
+      <image class="descending" x="14" width="72" height="99" href="../themes/meadow/arte/visitantes/paracaidas.webp"/>
     </g>
   </svg>
 </button>
@@ -119,7 +144,7 @@
 <template id="cowboy-art">
   <svg viewBox="0 0 275 357" aria-hidden="true">
     <defs>
-      <image id="woody-riding" width="275" height="357" href="arte/visitantes/woody.webp"/>
+      <image id="woody-riding" width="275" height="357" href="../themes/meadow/arte/visitantes/woody.webp"/>
       <!-- Keep the rider, saddle and head. The running pose has both hind
            legs folded up, so give each leg its own joints below the saddle. -->
       <clipPath id="horse-body">
@@ -167,14 +192,19 @@
   </svg>
 </template>
 <main>
-<section id="invitation" aria-label="Invitación de cumpleaños"><div class="pin"><div class="card">
+<section id="invitation" aria-label="Invitación de cumpleaños"
+    data-event="3rd" data-age="3" data-start="2027-01-03T12:00:00-06:00" data-end="2027-01-03T17:00:00-06:00"
+    data-day-start="2027-01-03T00:00:00-06:00" data-location="Enrique Rébsamen 1144, Colonia Del Valle Centro, Ciudad de México">
+<div class="pin">
+<div class="card">
 <nav class="card-tabs" aria-label="Invitación">
   <button id="dinosaurs" type="button" aria-label="Dinosaurios" aria-pressed="false" title="Dinosaurios">
-    <img src="arte/estegosaurio.webp" alt="">
+    <img src="../themes/meadow/arte/estegosaurio.webp" alt="">
   </button>
   <button id="games-tab" aria-haspopup="dialog" aria-controls="games">Juegos</button>
   <button id="map" aria-haspopup="dialog" aria-controls="address">Cómo llegar</button>
-</nav><article class="face front"><div class="card-art" aria-hidden="true"><i></i></div>
+</nav>
+<article class="face front"><div class="card-art" aria-hidden="true"><i></i></div>
 <svg class="illustrations" aria-hidden="true" width="0" height="0">
   <defs>
     <radialGradient id="fur" cx=".35" cy=".32" r=".72">
@@ -250,21 +280,37 @@
     </defs>
     <text fill="url(#rainbow)" text-anchor="middle" font-size="26"><textPath href="#birthday-curve" startOffset="50%">Te invito a mi cumpleaños #3</textPath></text>
   </svg>
-  <h1 class="ishan" tabindex="-1">Ishan</h1>
-  <time datetime="2027-01-03T12:00:00-06:00">Domingo 3 de enero de 2027 <span>a las 12:00 p. m.</span></time>
-  <p>¡Te esperamos!</p>
-  <button id="open-rsvp" aria-controls="reply-letter">Confirmar asistencia</button>
+  <h1 class="honoree" tabindex="-1">Ishan</h1>
+  <time datetime="2027-01-03T12:00:00-06:00">Domingo 3 de enero de 2027 <span>de 12:00 p. m. a 5:00 p. m.</span></time>
+  <p id="party-message">¡Te esperamos!</p>
+  <div class="letter-actions">
+    <button id="open-rsvp" aria-controls="reply-letter">Confirmar asistencia</button>
+    <button id="add-calendar" type="button" aria-haspopup="dialog" aria-controls="calendar"
+            aria-label="Añadir al calendario" title="Añadir al calendario">
+      <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <rect x="3" y="5" width="22" height="20" rx="4"/>
+        <path d="M3 11H25M9 3V7M19 3V7M14 14V22M10 18H18"/>
+      </svg>
+      <span>Añadir al calendario</span>
+    </button>
+    <button type="button" id="party-directions" aria-haspopup="dialog" aria-controls="address" hidden>Cómo llegar</button>
+  </div>
 </div>
 </article>
 <article id="reply-letter" class="face back" hidden aria-labelledby="letter-addressee" inert>
   <button id="flip-back" type="button" aria-label="Volver a la invitación">↶</button>
-  <h2 id="letter-addressee" tabindex="-1">Querido <span class="ishan">Ishan</span>,</h2>
-  <form id="rsvp-form" action="https://formspree.io/f/mgayarpp" method="post">
-    <p>¡Gracias por invitarme a tu fiesta! Te escribo para confirmar que iremos
-      <select required name="Personas" aria-label="Número de personas"><option value="" selected disabled></option><option>1</option><option>2</option><option>3</option><option>4</option></select>
-      a celebrar contigo.</p>
+  <h2 id="letter-addressee" tabindex="-1">Querido <span class="honoree">Ishan</span>,</h2>
+  <form id="rsvp-form" data-event="3rd" action="https://formspree.io/f/mgayarpp" method="post">
+    <p>¡Gracias por invitarme! Nos vemos en tu fiesta.</p>
+    <div class="headcounts" data-limit="4">
+      <label>Adultos <select name="Adultos" required></select></label>
+      <label>Niños <select name="Niños" required></select></label>
+      <input type="hidden" name="Personas">
+    </div>
+    <p id="total-guests" aria-live="polite"></p>
     <p class="signature"><label>Con cariño,<input required maxlength="100" autocomplete="name" name="Nombre" aria-label="Tu nombre"></label></p>
-    <button class="primary">Enviar mi carta</button>
+    <button type="submit" class="primary" disabled>Enviar mi carta</button>
     <p role="status" id="rsvp-status"></p>
   </form>
 
@@ -274,27 +320,60 @@
   <div class="pocket"></div>
   <span class="seal">3</span>
 </div>
-</div></div></section>
+</div>
+</div>
+</section>
+<dialog id="calendar" closedby="any" aria-labelledby="calendar-title">
+  <button type="button" class="close-dialog" aria-label="Cerrar calendario">×</button>
+  <h2 id="calendar-title">Añadir al calendario</h2>
+  <p>Domingo 3 de enero de 2027<br>de 12:00 p. m. a 5:00 p. m.</p>
+  <address>Enrique Rébsamen 1144, Colonia Del Valle Centro, Ciudad de México</address>
+  <a data-google target="_blank" rel="noopener noreferrer">Google Calendar</a>
+  <a download="cumple-3rd.ics">Apple Calendar y Outlook (.ics)</a>
+</dialog>
 <dialog id="address" closedby="any" aria-labelledby="address-title">
   <button class="close-dialog" aria-label="Cerrar dirección">×</button>
   <h2 id="address-title">Dirección</h2>
-  <address>
-    <span>Enrique Rébsamen 1144</span>
-    Colonia Del Valle Centro<br>Ciudad de México
-  </address>
+  <address><span>Enrique Rébsamen 1144</span>Colonia Del Valle Centro
+Ciudad de México</address>
   <p>Podrás encontrar estacionamiento sobre la calle Enrique Rébsamen o la calle contigua de Heriberto Frías.</p>
-  <a id="google-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Enrique+Rebsamen+1144%2C+Colonia+Del+Valle+Centro%2C+Ciudad+de+M%C3%A9xico">Abrir en Google Maps</a>
+  <a id="google-maps" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Enrique+R%C3%A9bsamen+1144%2C+Colonia+Del+Valle+Centro%2C+Ciudad+de+M%C3%A9xico">Abrir en Google Maps</a>
 </dialog>
-<dialog id="games" closedby="any" aria-labelledby="games-title"><button id="close-games" class="close-dialog" aria-label="Cerrar juegos">×</button>
-<div class="toy-chest" aria-hidden="true">
-  <div class="chest-lid"></div>
-  <div class="toys"><img src="arte/juguetero.svg" alt=""></div>
-  <div class="chest-front"><span class="ishan">Ishan</span></div>
-</div>
-<h2 id="games-title" tabindex="-1">¿A qué jugamos?</h2><div class="choices">
-<button data-game="memory"><img src="arte/juguetero.svg" alt="">Encuentra las parejas</button><button data-game="gato"><span aria-hidden="true">× ○ ×</span>Gato</button><button data-game="snake"><span aria-hidden="true">🐍 🍓</span>La serpiente</button></div>
-<button id="change" hidden>← Cambiar juego</button>
-<section id="memory" class="panel" hidden><h3>Encuentra las parejas</h3><div id="airmail"><p id="score" aria-live="polite"></p><p id="flight-status" role="status"></p><div class="memory-grid"></div><button id="again" hidden>Jugar otra vez</button></div></section>
-<section id="gato" class="panel" hidden><h3>Gato</h3><p id="turn" role="status"></p><div id="squares"></div><button id="reset-gato">Volver a empezar</button></section>
-<section id="snake" class="panel" hidden><h3>La serpiente</h3><p>Desliza o usa las flechas para comer fresas.</p><canvas width="320" height="320" aria-label="Campo de la serpiente"></canvas><p id="fruit" role="status"></p><button id="run">Empezar</button></section></dialog>
-</main></body></html>
+<dialog id="games" closedby="any" aria-labelledby="games-title">
+  <button id="close-games" class="close-dialog" aria-label="Cerrar juegos">×</button>
+  <div class="toy-chest" aria-hidden="true">
+    <div class="chest-lid"></div>
+    <div class="toys"><img src="../themes/meadow/arte/juguetero.svg" alt=""></div>
+    <div class="chest-front"><span class="honoree">Ishan</span></div>
+  </div>
+  <h2 id="games-title" tabindex="-1">¿A qué jugamos?</h2>
+  <div class="choices">
+    <button data-game="memory"><img src="../themes/meadow/arte/juguetero.svg" alt="">Encuentra las parejas</button>
+    <button data-game="gato"><span aria-hidden="true">× ○ ×</span>Gato</button>
+    <button data-game="snake"><span aria-hidden="true">🐍 🍓</span>La serpiente</button>
+  </div>
+  <button id="change" hidden>← Cambiar juego</button>
+  <section id="memory" class="panel" hidden>
+    <h3>Encuentra las parejas</h3>
+    <p id="score" aria-live="polite"></p>
+    <p id="flight-status" role="status"></p>
+    <div class="memory-grid"></div>
+    <button id="again" hidden>Jugar otra vez</button>
+  </section>
+  <section id="gato" class="panel" hidden>
+    <h3>Gato</h3>
+    <p id="turn" role="status"></p>
+    <div id="squares"></div>
+    <button id="reset-gato">Volver a empezar</button>
+  </section>
+  <section id="snake" class="panel" hidden>
+    <h3>La serpiente</h3>
+    <p>Desliza o usa las flechas para comer fresas.</p>
+    <canvas width="320" height="320" aria-label="Campo de la serpiente"></canvas>
+    <p id="fruit" role="status"></p>
+    <button id="run">Empezar</button>
+  </section>
+</dialog>
+</main>
+</body>
+</html>

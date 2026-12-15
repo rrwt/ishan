@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+{{metadata}}
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#FFD93D">
+    <link rel="apple-touch-icon" href="{{themePath}}/favicon.svg">
+    <script type="module" src="{{themePath}}/main.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Titan+One&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{themePath}}/styles.css">
+</head>
+<body>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="road-container">
+        <div class="road">
+            <div class="road-line"></div>
+        </div>
+    </div>
+
+    <div class="vehicle-parade">
+        <div class="vehicle car" data-vehicle="car">🚗</div>
+        <div class="vehicle truck" data-vehicle="truck">🚚</div>
+        <div class="vehicle ship" data-vehicle="ship">🚢</div>
+        <div class="vehicle tractor" data-vehicle="tractor">🚜</div>
+        <div class="vehicle excavator" data-vehicle="excavator">🏗️</div>
+        <div class="vehicle fire-truck" data-vehicle="firetruck">🚒</div>
+        <div class="vehicle motorcycle" data-vehicle="motorcycle">🏍️</div>
+        <div class="vehicle train" data-vehicle="train">🚂</div>
+        <div class="vehicle taxi" data-vehicle="taxi">🚕</div>
+        <div class="vehicle police" data-vehicle="police">🚓</div>
+    </div>
+
+    <div class="sky-parade">
+        <div class="sky-vehicle airplane" data-vehicle="airplane">✈️</div>
+        <div class="sky-vehicle helicopter" data-vehicle="helicopter">🚁</div>
+        <div class="sky-vehicle rocket" data-vehicle="rocket">🚀</div>
+        <div class="sky-vehicle small-plane" data-vehicle="smallplane">🛩️</div>
+        <div class="sky-vehicle ufo" data-vehicle="ufo">🛸</div>
+    </div>
+
+    <div class="traffic-light" id="traffic-light">
+        <div class="light red active"></div>
+        <div class="light yellow"></div>
+        <div class="light green"></div>
+    </div>
+
+    <main class="invitation-container" data-start="{{start}}" data-end="{{end}}" data-birthday="{{birthday}}">
+        <section class="hero">
+            <div class="construction-tape top"></div>
+            <div class="age-badge">
+                <span class="age">{{age}}</span>
+                <span class="years">{{years}}</span>
+            </div>
+            <h1 class="title">
+                <span class="pre-title">¡Vroom Vroom!</span>
+                <span class="name" data-name="{{nameUpper}}">{{nameUpper}}</span>
+                <span class="subtitle" data-after="¡cumplió {{ageLabel}}!" data-thanks="su {{ordinal}} cumpleaños!">¡cumple {{ageLabel}}!</span>
+            </h1>
+            <div class="vehicle-row">
+                <span class="bounce-vehicle">🚗</span>
+                <span class="bounce-vehicle">🚢</span>
+                <span class="bounce-vehicle">🚜</span>
+                <span class="bounce-vehicle">🚚</span>
+                <span class="bounce-vehicle">🏗️</span>
+            </div>
+            <div class="construction-tape bottom"></div>
+        </section>
+
+        <section class="details-section">
+            <div class="detail-card date-card">
+                <div class="card-icon">📅</div>
+                <h3>Cuándo</h3>
+                <p class="primary">{{dateLabel}}</p>
+                <p class="secondary">{{timeLabel}}</p>
+            </div>
+
+            <div class="detail-card location-card">
+                <div class="card-icon">📍</div>
+                <h3>Dónde</h3>
+                <p class="primary">{{venue}}</p>
+                <p class="secondary">{{address}}</p>
+                <a href="{{mapsUrl}}" target="_blank" rel="noopener" class="map-link">
+                    🗺️ Cómo llegar
+                </a>
+            </div>
+        </section>
+
+        <section class="game-section">
+            <h2>🎮 ¡Toca los vehículos!</h2>
+            <div class="vehicle-grid">
+                <button class="vehicle-btn" data-vehicle="car" aria-label="Carro">
+                    <span class="emoji">🚗</span>
+                    <span class="name">Carro</span>
+                </button>
+                <button class="vehicle-btn" data-vehicle="truck" aria-label="Camión">
+                    <span class="emoji">🚚</span>
+                    <span class="name">Camión</span>
+                </button>
+                <button class="vehicle-btn" data-vehicle="ship" aria-label="Barco">
+                    <span class="emoji">🚢</span>
+                    <span class="name">Barco</span>
+                </button>
+                <button class="vehicle-btn" data-vehicle="tractor" aria-label="Tractor">
+                    <span class="emoji">🚜</span>
+                    <span class="name">Tractor</span>
+                </button>
+                <button class="vehicle-btn" data-vehicle="excavator" aria-label="Excavadora">
+                    <span class="emoji">🏗️</span>
+                    <span class="name">Excavadora</span>
+                </button>
+                <button class="vehicle-btn" data-vehicle="firetruck" aria-label="Bomberos">
+                    <span class="emoji">🚒</span>
+                    <span class="name">Bomberos</span>
+                </button>
+                <button class="vehicle-btn" data-vehicle="ambulance" aria-label="Ambulancia">
+                    <span class="emoji">🚑</span>
+                    <span class="name">Ambulancia</span>
+                </button>
+                <button class="vehicle-btn" data-vehicle="police" aria-label="Policía">
+                    <span class="emoji">🚓</span>
+                    <span class="name">Policía</span>
+                </button>
+            </div>
+        </section>
+
+        <section class="rsvp-section">
+            <div class="rsvp-content">
+                <h2>🎉 ¡Te esperamos!</h2>
+                <p>Por favor confirma tu asistencia a la fiesta de cumpleaños de {{name}}</p>
+
+                <div class="rsvp-buttons">
+                    <a href="https://api.whatsapp.com/send?phone={{whatsapp}}&amp;text=Confirmo%20mi%20asistencia%20a%20la%20fiesta%F0%9F%8E%88%F0%9F%8E%82"
+                       target="_blank" rel="noopener"
+                       class="rsvp-btn yes"
+                       id="rsvp-yes">
+                        <span class="btn-emoji">🚗</span>
+                        <span class="btn-text">¡Vroom! ¡Sí voy!</span>
+                    </a>
+                </div>
+
+                <div class="contact-info">
+                    <p>¿Preguntas? Contáctanos por WhatsApp:</p>
+                    <a href="https://api.whatsapp.com/send?phone={{whatsapp}}" target="_blank" rel="noopener" class="contact-link">
+                        💬 Enviar mensaje
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="countdown-section">
+            <h2>🚦 ¡Cuenta regresiva para la fiesta!</h2>
+            <div class="party-live" hidden>
+                <div class="party-live-text"></div>
+                <div class="party-live-sub">Si no estás aquí... ¡date prisa! 🏃‍♂️💨</div>
+            </div>
+            <div class="countdown" id="countdown">
+                <div class="countdown-item">
+                    <span class="number" id="days">00</span>
+                    <span class="label">Días</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="hours">00</span>
+                    <span class="label">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="minutes">00</span>
+                    <span class="label">Minutos</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="number" id="seconds">00</span>
+                    <span class="label">Segundos</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="thank-you-message" hidden>
+            <h2>🚗 ¡Fue una fiesta increíble! 🚗</h2>
+            <p>Gracias a todos los que vinieron a celebrar con nosotros. ¡{{nameUpper}} se divirtió mucho con todos ustedes!</p>
+            <div class="thank-you-hearts">
+                <span>❤️</span><span>🧡</span><span>💛</span><span>💚</span><span>💙</span><span>💜</span>
+            </div>
+            <p class="thank-you-small">Con cariño, la familia de {{nameUpper}} 🚜</p>
+        </section>
+        <footer class="footer">
+            <div class="footer-vehicles">
+                <span>🚗</span><span>🚕</span><span>🚙</span><span>🚢</span><span>⛴️</span>
+                <span>🚐</span><span>🚑</span><span>🚒</span><span>🚓</span><span>🚜</span>
+            </div>
+            <div class="footer-vehicles sky">
+                <span>✈️</span><span>🚁</span><span>🛩️</span><span>🚀</span><span>🛸</span>
+                <span>🛶</span><span>⛵</span><span>🚂</span><span>🏍️</span><span>🛵</span>
+            </div>
+            <p class="small">¡Nos vemos en la carretera! 🛣️</p>
+        </footer>
+    </main>
+
+</body>
+</html>

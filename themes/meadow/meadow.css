@@ -207,6 +207,19 @@ canvas.firework-sparks {
     .insect i { animation: none; transform: scaleX(var(--mirror, 1)); }
 }
 
+#sound-toggle {
+    position:fixed; z-index:var(--buzz-layer); top:max(2.2%, env(safe-area-inset-top));
+    left:max(4%, env(safe-area-inset-left)); width:46px; height:46px; border-radius:50%;
+    background:#fff4ce; color:#714c39; padding:8px; display:grid; place-items:center;
+    border:2px solid #fffcdf; box-shadow:0 3px 0 #5c432738; touch-action:manipulation;
+}
+#sound-toggle svg { width:100%; }
+#sound-toggle[aria-pressed="true"] .sound-off,
+#sound-toggle[aria-pressed="false"] .sound-on { display:none; }
+#sound-toggle[aria-pressed="false"] { background:#ffdfbe; }
+@media (max-height:550px) {
+    #sound-toggle { left:2%; width:44px; height:44px; }
+}
 #daylight {
     position:fixed; z-index:var(--buzz-layer); top:max(2.2%, env(safe-area-inset-top));
     border:0; padding:0; background:none; touch-action:manipulation;
@@ -269,7 +282,7 @@ canvas.firework-sparks {
     padding:.05em .75em .05em 1.25em;
     clip-path:polygon(0 0,100% 0,100% 100%,0 100%,6% 50%);
 }
-.pennant .ishan { font-size:.87em; }
+.pennant .honoree { font-size:.87em; }
 .biplane::before,.biplane::after {
     content:""; position:absolute; top:52%; right:97%; height:1.5px;
     width:30%; transform-origin:right; background:#836242; transform:rotate(28deg);

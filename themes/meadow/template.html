@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es-MX" class="night">
+<head>
+{{metadata}}
+    <meta name="theme-color" content="#14244d">
+    <link rel="preload" as="font" type="font/ttf" href="{{themePath}}/fonts/PatrickHand-Regular.ttf" crossorigin>
+    <link rel="preload" as="font" type="font/ttf" href="{{themePath}}/fonts/DynaPuff-Bold.ttf" crossorigin>
+    <link rel="stylesheet" href="{{themePath}}/meadow.css">
+    <link rel="stylesheet" href="{{themePath}}/invitation.css">
+    <script type="module" src="{{themePath}}/main.js"></script>
+</head>
+<body>
+<button id="sound-toggle" type="button" aria-label="Sonido" aria-pressed="true">
+  <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 12H9L16 6V26L9 20H4Z" fill="currentColor"/>
+    <path class="sound-on" d="M21 12Q25 16 21 20M25 8Q33 16 25 24"/>
+    <path class="sound-off" d="M21 12L29 20M29 12L21 20"/>
+  </svg>
+</button>
+<button id="daylight" type="button" aria-label="Cambiar al día">
+  <svg class="sun" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <radialGradient id="sunlight" cx=".38" cy=".3" r=".7">
+        <stop stop-color="#fff7ad"/><stop offset=".7" stop-color="#ffda66"/><stop offset="1" stop-color="#ffb64d"/>
+      </radialGradient>
+    </defs>
+    <circle cx="50" cy="50" r="41" fill="none" stroke="#fff1a2" stroke-width="11" stroke-dasharray="4 17.47" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="31" fill="url(#sunlight)" stroke="#fff5bb" stroke-width="2"/>
+    <path d="M29 41Q33 31 43 29" stroke="#fffad4" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </svg>
+  <svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <linearGradient id="moonlight" x2=".5" y2="1">
+        <stop stop-color="#fffef2"/><stop offset="1" stop-color="#ffecb4"/>
+      </linearGradient>
+    </defs>
+    <path d="M55 8A41 41 0 1 0 89 68A36 36 0 0 1 55 8" fill="url(#moonlight)" stroke="#fffce4" stroke-width="2"/>
+    <path fill="#fffbe0" d="M75 14q1 14 12 15-11 1-12 15-2-14-13-15 11-1 13-15M55 42l2 6 6 2-6 2-2 7-2-7-6-2 6-2ZM9 9l1.5 5L16 16l-5.5 2L9 23l-2-5-5-2 5-2Z"/>
+  </svg>
+</button>
+<aside class="meadow" aria-hidden="true">
+  <div class="night-sky"></div>
+  <div class="grassland">
+    <svg class="track" viewBox="0 0 600 90" preserveAspectRatio="none">
+      <path fill="#b2d19a" d="M0 12Q105 -8 277 29T600 22V90H0Z"/>
+      <path fill="#9ac285" d="M0 44C247 67 393 -22 600 12V90H0Z"/>
+      <path fill="#b4cf88" d="M0 20Q164 5 389 39T600 27V90H0Z"/>
+      <path fill="#c9985e" d="M0 52C122 78 261 29 442 53Q517 65 600 49V89H0Z"/>
+      <path fill="#e6bc83" d="M0 55C122 81 261 32 442 56Q517 68 600 52V90H0Z"/>
+      <path d="M0 62C122 88 261 39 442 63Q517 75 600 59" stroke="#f7d69b" stroke-width="3" stroke-dasharray="26 5 5 12 40 28" stroke-linecap="round" fill="none"/>
+      <path d="M0 84Q120 73 214 84T461 82Q541 75 600 85V90H0Z" fill="#98bc77"/>
+    </svg>
+    <svg class="race-sign" viewBox="0 0 94 110">
+      <defs>
+        <pattern id="checks" width="15" height="15" patternUnits="userSpaceOnUse">
+          <rect width="15" height="15" fill="#fff4d6"/>
+          <path fill="#493b34" d="M0 0h7.5v7.5H0ZM7.5 7.5H15V15H7.5Z"/>
+        </pattern>
+      </defs>
+      <ellipse cx="42" cy="102" rx="29" ry="4" fill="#5e793e" opacity=".4"/>
+      <g transform="rotate(5 42 99)">
+        <path d="M35 100L37 6H44L46 100Z" stroke="#764529" stroke-width="2" fill="#b97c45"/>
+        <circle cx="40" cy="6" r="5" fill="#954e2e"/>
+        <path d="M43 9C60 1 69 16 85 7L84 34C68 42 60 28 43 36Z" fill="url(#checks)" stroke="#70452f" stroke-width="1.5"/>
+        <path d="M3 40H63L83 59 64 80H3L6 69 2 60 5 56Z" stroke="#804c29" stroke-width="3" fill="#d69951" stroke-linejoin="round"/>
+        <path d="M6 45H62L77 59M8 72H25M13 50H30M53 65L70 64M8 75H60" fill="none" stroke="#ffe2a3" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="39" cy="60" r="17" fill="#fff4cf" stroke="#ae4631" stroke-width="3"/>
+        <text x="39" y="{{signBaseline}}" font-size="{{signSize}}" text-anchor="middle" fill="#a23e27">{{age}}</text>
+      </g>
+      <path fill="#57803c" d="M27 104L18 93 31 99 29 85 38 99 53 90 50 100 64 93 55 104Z"/>
+    </svg>
+  </div>
+</aside>
+<div class="balloon-sky" role="group" aria-label="Juguetes y globos">
+  <div class="pasture" aria-hidden="true"></div>
+  <div class="biplane" aria-hidden="true">
+    <div class="pennant">¡<span class="honoree">{{name}}</span> cumple {{age}}!</div>
+    <svg viewBox="0 0 150 86">
+      <defs>
+        <linearGradient id="maple" x2="0" y2="1">
+          <stop stop-color="#ffdc8b"/><stop offset=".45" stop-color="#eda749"/><stop offset="1" stop-color="#a6502d"/>
+        </linearGradient>
+      </defs>
+      <g stroke="#693d29" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M2 46L4 24Q7 17 15 22L33 45" fill="#bc4735"/>
+        <path d="M66 54L86 72 108 52M48 46L60 15M102 38L96 15" fill="none" stroke-width="5"/>
+        <circle cx="86" cy="72" r="11" fill="#36454a"/><circle cx="86" cy="72" r="4" fill="#e8bd72"/>
+        <path d="M3 42L43 37Q62 49 72 30Q92 25 116 30V58Q65 70 5 51Z" fill="url(#maple)"/>
+        <path d="M56 10Q49 13 54 18H107Q115 17 110 12Z" fill="#d6573d"/>
+        <path d="M106 29V59L122 55 128 44 122 32Z" fill="#c34d32"/>
+        <path d="M52 48L99 46 84 62H39Q34 58 52 48Z" fill="#d45039"/>
+        <path d="M44 57L82 56M13 46L30 45" stroke="#ffdd94" stroke-width="2"/>
+        <path class="propeller" d="M132 44C118 4 142 2 134 44C146 81 122 84 132 44Z" fill="#a55c2d"/>
+        <circle cx="132" cy="44" r="6" fill="#ffcf70"/>
+      </g>
+    </svg>
+  </div>
+<!-- Clip art from DisneyClips.com. See {{themePath}}/arte/visitantes/README.md for sources. -->
+<button id="astronaut" type="button" aria-label="Lanzar a Buzz Lightyear" data-stage="ready">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <image id="buzz-standing" width="170" height="253" href="{{themePath}}/arte/visitantes/buzz.webp"/>
+      <image id="buzz-waving" width="209" height="287" href="{{themePath}}/arte/visitantes/saludo.webp"/>
+      <clipPath id="suit-top"><path d="M0 0H170V140H122L91 157 60 144H0Z"/></clipPath>
+      <clipPath id="suit-left"><path d="M0 133H72L89 144 80 202V253H0Z"/></clipPath>
+      <clipPath id="suit-right"><path d="M94 137L130 134H170V253H88L100 185Z"/></clipPath>
+      <clipPath id="greeting-body"><path d="M0 105L28 96 42 80 52 81V0H209V287H0Z"/></clipPath>
+      <clipPath id="greeting-arm"><path d="M0 0H49V83L36 103H0Z"/></clipPath>
+    </defs>
+    <g class="canopy" stroke="#665242" stroke-linejoin="round" stroke-width="2">
+      <path d="M-32 -30 20 28 9 -30M132 -30 76 9 91 -30" fill="none"/>
+      <path fill="#eb694c" d="M-32 -28C-32 -110 132 -110 132 -28Q111 -44 91 -28Q70 -44 50 -28Q29 -44 9 -28Q-12 -44 -32 -28Z"/>
+      <path fill="#ffde85" d="M9 -28Q4 -87 50 -89Q96 -87 91 -28Q70 -44 50 -28Q30 -44 9 -28Z"/>
+      <path fill="#5cb7b2" d="M29 -34Q29 -81 50 -89Q71 -81 71 -34Q60 -36 50 -28Q40 -36 29 -34Z"/>
+    </g>
+    <g class="pilot">
+      <g class="standing">
+        <g transform="translate(18 2) scale(.38)">
+          <use class="boot-left" href="#buzz-standing" clip-path="url(#suit-left)"/>
+          <use class="boot-right" href="#buzz-standing" clip-path="url(#suit-right)"/>
+          <use href="#buzz-standing" clip-path="url(#suit-top)"/>
+        </g>
+      </g>
+      <g class="saluting" transform="translate(12 0) scale(.35)">
+        <use href="#buzz-waving" clip-path="url(#greeting-body)"/>
+        <use class="glove" href="#buzz-waving" clip-path="url(#greeting-arm)"/>
+      </g>
+      <image class="flying-pilot" x="-10" y="10" width="120" height="79"
+             transform="rotate(-65 50 50) translate(100 0) scale(-1 1)" href="{{themePath}}/arte/visitantes/vuelo.webp"/>
+      <image class="descending" x="14" width="72" height="99" href="{{themePath}}/arte/visitantes/paracaidas.webp"/>
+    </g>
+  </svg>
+</button>
+</div>
+<template id="cowboy-art">
+  <svg viewBox="0 0 275 357" aria-hidden="true">
+    <defs>
+      <image id="woody-riding" width="275" height="357" href="{{themePath}}/arte/visitantes/woody.webp"/>
+      <!-- Keep the rider, saddle and head. The running pose has both hind
+           legs folded up, so give each leg its own joints below the saddle. -->
+      <clipPath id="horse-body">
+        <path d="M0 0H245V85L209 133 202 139 205 167 195 193 192 222 215 207 224 258H160L158 221Q138 227 124 230L113 228 100 220H0Z"/>
+      </clipPath>
+      <clipPath id="raised-hat"><path d="M0 0H140V51H0Z"/></clipPath>
+      <clipPath id="rider-body"><path d="M0 55H113L126 39 144 39V0H275V357H0Z"/></clipPath>
+      <g id="horse-shin" stroke="#180d09" stroke-width="2" stroke-linejoin="round">
+        <path d="M-10 -3Q-13 6 -10 15L-15 47Q-20 59 -8 63H8Q16 58 12 47L10 8Q12 -4 6 -7" fill="#b87542"/>
+        <path d="M6 7L6 45Q6 52 2 56" fill="none" stroke="#7d4024"/>
+        <path d="M-15 44Q5 41 14 51L13 65Q-4 71 -22 65Q-22 53 -15 44Z" fill="#881d19"/>
+        <path d="M-19 54Q-6 47 14 55" fill="none"/>
+      </g>
+      <path id="foreleg" d="M-15 -5Q-12 -19 12 -11Q18 -9 14 8L10 58Q8 65 -10 61L-13 19Z"
+            fill="#b87542" stroke="#180d09" stroke-width="2"/>
+      <path id="hindleg" d="M-20 -12Q-7 -29 15 -20Q29 -11 23 16L10 62Q1 66 -10 60L-22 23Q-27 7 -20 -12Z"
+            fill="#b87542" stroke="#180d09" stroke-width="2"/>
+    </defs>
+    <ellipse class="pony-shadow" cx="162" cy="349" rx="107" ry="7" fill="#533d2c" opacity=".3"/>
+    <g transform="translate(275 0) scale(-1 1)">
+      <g class="saddle">
+        <g class="far-legs">
+          <g class="leg" data-joint="front" transform="translate(115 217)">
+            <use href="#foreleg"/><use href="#horse-shin" y="60"/>
+          </g>
+          <g class="leg" data-joint="back" transform="translate(207 217)">
+            <use href="#hindleg"/><use href="#horse-shin" y="60"/>
+          </g>
+        </g>
+        <path class="tail" fill="#4c150c" stroke="#160a05" stroke-width="2"
+              d="M219 173Q249 146 255 177L262 199Q269 225 279 209Q276 237 251 222Q236 213 241 192Q241 177 223 185Z"/>
+        <path fill="#b87542" stroke="#180d09" stroke-width="2" d="M141 152Q237 130 237 192Q244 237 207 239L119 229Z"/>
+        <g class="leg" data-joint="front" transform="translate(120 217)">
+          <use href="#foreleg"/><use href="#horse-shin" y="60"/>
+        </g>
+        <g class="leg" data-joint="back" transform="translate(211 217)">
+          <use href="#hindleg"/><use href="#horse-shin" y="60"/>
+        </g>
+        <g clip-path="url(#horse-body)">
+          <use href="#woody-riding" clip-path="url(#rider-body)"/>
+          <use class="hat" href="#woody-riding" clip-path="url(#raised-hat)"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+</template>
+<main>
+<section id="invitation" aria-label="Invitación de cumpleaños"
+    data-event="{{folder}}" data-age="{{age}}" data-start="{{start}}" data-end="{{end}}"
+    data-day-start="{{dayStart}}" data-location="{{location}}">
+<div class="pin">
+<div class="card">
+<nav class="card-tabs" aria-label="Invitación">
+  <button id="dinosaurs" type="button" aria-label="Dinosaurios" aria-pressed="false" title="Dinosaurios">
+    <img src="{{themePath}}/arte/estegosaurio.webp" alt="">
+  </button>
+  <button id="games-tab" aria-haspopup="dialog" aria-controls="games">Juegos</button>
+  <button id="map" aria-haspopup="dialog" aria-controls="address">Cómo llegar</button>
+</nav>
+<article class="face front"><div class="card-art" aria-hidden="true"><i></i></div>
+<svg class="illustrations" aria-hidden="true" width="0" height="0">
+  <defs>
+    <radialGradient id="fur" cx=".35" cy=".32" r=".72">
+      <stop stop-color="#f4cf91"/><stop offset=".55" stop-color="#d89456"/><stop offset="1" stop-color="#a35c35"/>
+    </radialGradient>
+    <linearGradient id="paw" x2=".3" y2="1">
+      <stop stop-color="#bc7749"/><stop offset=".67" stop-color="#e0a368"/><stop offset="1" stop-color="#f8ddad"/>
+    </linearGradient>
+    <filter id="wash" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".23" numOctaves="3" result="paper"/>
+      <feDisplacementMap in="SourceGraphic" in2="paper" scale="1.7" xChannelSelector="R" yChannelSelector="G" result="paint"/>
+      <feComposite in="paper" in2="paint" operator="in" result="grain"/>
+      <feComposite in="grain" in2="paint" operator="arithmetic" k2=".17" k3=".89"/>
+    </filter>
+    <g id="long-ear">
+      <path d="M46 61C23 54 6 7 17 5S50 37 51 56" fill="url(#fur)"/>
+      <path d="M41 51C29 44 14 13 19 13Q30 20 41 51" fill="#e79c81" stroke="#a85741" stroke-width="1.2"/>
+      <path d="M18 16L26 33" stroke="#fcd2a4" fill="none" stroke-width="2"/>
+    </g>
+    <g id="hare-body" stroke="#784223" stroke-width="1.9" stroke-linejoin="round">
+      <path d="M25 123Q11 128 9 116L6 117Q3 106 11 103L8 100Q22 93 28 109" fill="#fff1d1"/>
+      <path d="M45 76C26 86 12 116 27 130Q45 144 68 131Q86 116 64 79Z" fill="url(#fur)"/>
+      <path fill="#ffedc4" stroke="none" d="M53 83C41 96 38 120 51 130Q65 137 73 117Q72 96 61 87Z"/>
+      <path fill="url(#paw)" d="M37 107Q47 112 43 127C69 127 60 143 30 137Q14 128 22 114M67 120L66 127Q88 126 82 136Q73 140 56 136"/>
+      <path d="M47 137l-2-4M54 137l-3-4M76 137l-2-4" fill="none" stroke-width="1.3"/>
+      <use href="#long-ear"/>
+      <use href="#long-ear" transform="translate(6 -4) rotate(27 48 56)"/>
+      <path d="M33 53Q39 44 54 46Q73 45 78 66Q97 73 80 85Q64 96 42 87L28 80 32 79 24 73 28 71Q25 60 33 53Z" fill="url(#fur)"/>
+      <path d="M45 81Q54 80 61 69Q72 62 82 70C93 80 69 99 45 81" fill="#fff0ce" stroke="none"/>
+      <ellipse cx="46" cy="73" rx="8" ry="5" fill="#da785e" opacity=".62" stroke="none"/>
+      <ellipse cx="58" cy="62" rx="4" ry="5.5" fill="#38231c"/>
+      <circle cx="59" cy="60" r="1.6" fill="white" stroke="none"/>
+      <path d="M76 69Q85 65 87 71L80 75Z" fill="#5a3429"/>
+      <path d="M80 74Q77 84 68 78M48 54L54 52M68 73L88 79M67 75L86 84" fill="none" stroke-width="1.25" stroke-linecap="round"/>
+      <path d="M32 66l4-6M37 65l3-4M32 71l4-2M27 114l4-4M27 121l4-3M34 118l3-4" stroke="#ffd897" stroke-linecap="round"/>
+    </g>
+    <path id="forepaw" d="M-6 0C-9 8 -6 32 2 36Q11 39 9 26L6 0" fill="url(#paw)" stroke="#854a2c" stroke-width="1.8" stroke-linecap="round"/>
+  </defs>
+</svg>
+<button type="button" class="hares" aria-label="Ver cuánto se quieren las liebres">
+  <svg class="hare little" aria-hidden="true" viewBox="0 0 100 144">
+    <g filter="url(#wash)">
+      <g transform="translate(65 93)"><use class="far-paw" href="#forepaw"/></g>
+      <use href="#hare-body"/>
+      <g transform="translate(39 94)"><use class="near-paw" href="#forepaw"/></g>
+    </g>
+  </svg>
+  <svg class="hare big" aria-hidden="true" viewBox="0 0 100 144">
+    <g filter="url(#wash)">
+      <g transform="translate(65 93)"><use class="far-paw" href="#forepaw"/></g>
+      <use href="#hare-body"/>
+      <g transform="translate(39 94)"><use class="near-paw" href="#forepaw"/></g>
+    </g>
+  </svg>
+  <svg class="love" aria-hidden="true" viewBox="0 0 42 38">
+    <path fill="#c65240" d="M21 36Q-8 17 5 5Q14-2 21 10Q28-3 38 5Q49 17 21 36"/>
+    <path stroke="#ffe9c6" stroke-width="3" stroke-linecap="round" fill="none" d="M9 14Q8 9 13 8"/>
+  </svg>
+</button>
+<div class="letter-details">
+  <svg class="birthday-arc" viewBox="0 0 320 58" role="img" aria-label="Te invito a mi cumpleaños #{{age}}">
+    <defs>
+      <path id="birthday-curve" d="M0 51Q160 4 320 51"/>
+      <linearGradient id="rainbow" gradientUnits="userSpaceOnUse" x1="12" x2="308">
+        <stop stop-color="#b24138"/>
+        <stop offset=".19" stop-color="#b75120"/>
+        <stop offset=".34" stop-color="#956401"/>
+        <stop offset=".49" stop-color="#38753d"/>
+        <stop offset=".65" stop-color="#147575"/>
+        <stop offset=".81" stop-color="#395fa2"/>
+        <stop offset="1" stop-color="#88478a"/>
+      </linearGradient>
+    </defs>
+    <text fill="url(#rainbow)" text-anchor="middle" font-size="26"><textPath href="#birthday-curve" startOffset="50%">Te invito a mi cumpleaños #{{age}}</textPath></text>
+  </svg>
+  <h1 class="honoree" tabindex="-1">{{name}}</h1>
+  <time datetime="{{start}}">{{dateLabel}} <span>{{timeLabel}}</span></time>
+  <p id="party-message">¡Te esperamos!</p>
+  <div class="letter-actions">
+    <button id="open-rsvp" aria-controls="reply-letter">Confirmar asistencia</button>
+    <button id="add-calendar" type="button" aria-haspopup="dialog" aria-controls="calendar"
+            aria-label="Añadir al calendario" title="Añadir al calendario">
+      <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <rect x="3" y="5" width="22" height="20" rx="4"/>
+        <path d="M3 11H25M9 3V7M19 3V7M14 14V22M10 18H18"/>
+      </svg>
+      <span>Añadir al calendario</span>
+    </button>
+    <button type="button" id="party-directions" aria-haspopup="dialog" aria-controls="address" hidden>Cómo llegar</button>
+  </div>
+</div>
+</article>
+<article id="reply-letter" class="face back" hidden aria-labelledby="letter-addressee" inert>
+  <button id="flip-back" type="button" aria-label="Volver a la invitación">↶</button>
+  <h2 id="letter-addressee" tabindex="-1">{{greeting}} <span class="honoree">{{name}}</span>,</h2>
+  <form id="rsvp-form" data-event="{{folder}}" action="{{endpoint}}" method="post">
+    <p>¡Gracias por invitarme! Nos vemos en tu fiesta.</p>
+    <div class="headcounts" data-limit="{{maxGuests}}">
+      <label>Adultos <select name="Adultos" required></select></label>
+      <label>Niños <select name="Niños" required></select></label>
+      <input type="hidden" name="Personas">
+    </div>
+    <p id="total-guests" aria-live="polite"></p>
+    <p class="signature"><label>Con cariño,<input required maxlength="100" autocomplete="name" name="Nombre" aria-label="Tu nombre"></label></p>
+    <button type="submit" class="primary" disabled>Enviar mi carta</button>
+    <p role="status" id="rsvp-status"></p>
+  </form>
+
+</article>
+<div class="envelope" hidden aria-hidden="true">
+  <div class="flap"></div>
+  <div class="pocket"></div>
+  <span class="seal">{{age}}</span>
+</div>
+</div>
+</div>
+</section>
+<dialog id="calendar" closedby="any" aria-labelledby="calendar-title">
+  <button type="button" class="close-dialog" aria-label="Cerrar calendario">×</button>
+  <h2 id="calendar-title">Añadir al calendario</h2>
+  <p>{{dateLabel}}<br>{{timeLabel}}</p>
+  <address>{{location}}</address>
+  <a data-google target="_blank" rel="noopener noreferrer">Google Calendar</a>
+  <a download="cumple-{{folder}}.ics">Apple Calendar y Outlook (.ics)</a>
+</dialog>
+<dialog id="address" closedby="any" aria-labelledby="address-title">
+  <button class="close-dialog" aria-label="Cerrar dirección">×</button>
+  <h2 id="address-title">Dirección</h2>
+  <address><span>{{venue}}</span>{{address}}</address>
+  <p>{{parking}}</p>
+  <a id="google-maps" target="_blank" rel="noopener" href="{{mapsUrl}}">Abrir en Google Maps</a>
+</dialog>
+<dialog id="games" closedby="any" aria-labelledby="games-title">
+  <button id="close-games" class="close-dialog" aria-label="Cerrar juegos">×</button>
+  <div class="toy-chest" aria-hidden="true">
+    <div class="chest-lid"></div>
+    <div class="toys"><img src="{{themePath}}/arte/juguetero.svg" alt=""></div>
+    <div class="chest-front"><span class="honoree">{{name}}</span></div>
+  </div>
+  <h2 id="games-title" tabindex="-1">¿A qué jugamos?</h2>
+  <div class="choices">
+    <button data-game="memory"><img src="{{themePath}}/arte/juguetero.svg" alt="">Encuentra las parejas</button>
+    <button data-game="gato"><span aria-hidden="true">× ○ ×</span>Gato</button>
+    <button data-game="snake"><span aria-hidden="true">🐍 🍓</span>La serpiente</button>
+  </div>
+  <button id="change" hidden>← Cambiar juego</button>
+  <section id="memory" class="panel" hidden>
+    <h3>Encuentra las parejas</h3>
+    <p id="score" aria-live="polite"></p>
+    <p id="flight-status" role="status"></p>
+    <div class="memory-grid"></div>
+    <button id="again" hidden>Jugar otra vez</button>
+  </section>
+  <section id="gato" class="panel" hidden>
+    <h3>Gato</h3>
+    <p id="turn" role="status"></p>
+    <div id="squares"></div>
+    <button id="reset-gato">Volver a empezar</button>
+  </section>
+  <section id="snake" class="panel" hidden>
+    <h3>La serpiente</h3>
+    <p>Desliza o usa las flechas para comer fresas.</p>
+    <canvas width="320" height="320" aria-label="Campo de la serpiente"></canvas>
+    <p id="fruit" role="status"></p>
+    <button id="run">Empezar</button>
+  </section>
+</dialog>
+</main>
+</body>
+</html>

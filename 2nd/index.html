@@ -1,37 +1,28 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<!-- Generated from events.json and templates by node scripts/render.mjs -->
+<html lang="es-MX">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🚗 ¡Ishan cumple 2 años! 🚜</title>
-    
-    <meta name="description" content="¡Estás invitado al segundo cumpleaños de Ishan! Fiesta temática de vehículos el 4 de enero de 2026.">
-    <meta name="keywords" content="birthday, party, Ishan, vehicles, invitation">
-    <meta name="author" content="Ishan's Family">
-    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ishan cumple dos</title>
+    <meta name="description" content="¡Te invito a mi cumpleaños! Domingo 4 de enero de 2026 de 1:00 p. m. a 6:00 p. m.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="🚗 ¡Ishan cumple 2 años! 🚜">
-    <meta property="og:description" content="¡Estás invitado! Fiesta temática de vehículos - Domingo 4 de enero de 2026">
+    <meta property="og:title" content="Ishan cumple dos">
+    <meta property="og:description" content="¡Te invito a mi cumpleaños! Domingo 4 de enero de 2026 de 1:00 p. m. a 6:00 p. m.">
     <meta property="og:image" content="https://em-content.zobj.net/source/apple/391/racing-car_1f3ce-fe0f.png">
-    
+    <link rel="icon" type="image/svg+xml" href="../themes/vehicles/favicon.svg">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="🚗 ¡Ishan cumple 2 años! 🚜">
-    <meta name="twitter:description" content="¡Estás invitado! Fiesta temática de vehículos - Domingo 4 de enero de 2026">
-    
     <meta name="theme-color" content="#FFD93D">
-    <meta name="msapplication-TileColor" content="#FFD93D">
-    
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="apple-touch-icon" href="favicon.svg">
-    
+    <link rel="apple-touch-icon" href="../themes/vehicles/favicon.svg">
+    <script type="module" src="../themes/vehicles/main.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Titan+One&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../shared/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&amp;family=Titan+One&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../themes/vehicles/styles.css">
 </head>
 <body>
     <canvas id="confetti-canvas"></canvas>
-    
+
     <div class="road-container">
         <div class="road">
             <div class="road-line"></div>
@@ -39,24 +30,24 @@
     </div>
 
     <div class="vehicle-parade">
-        <div class="vehicle car">🚗</div>
-        <div class="vehicle truck">🚚</div>
-        <div class="vehicle ship">🚢</div>
-        <div class="vehicle tractor">🚜</div>
-        <div class="vehicle excavator">🏗️</div>
-        <div class="vehicle fire-truck">🚒</div>
-        <div class="vehicle motorcycle">🏍️</div>
-        <div class="vehicle train">🚂</div>
-        <div class="vehicle taxi">🚕</div>
-        <div class="vehicle police">🚓</div>
+        <div class="vehicle car" data-vehicle="car">🚗</div>
+        <div class="vehicle truck" data-vehicle="truck">🚚</div>
+        <div class="vehicle ship" data-vehicle="ship">🚢</div>
+        <div class="vehicle tractor" data-vehicle="tractor">🚜</div>
+        <div class="vehicle excavator" data-vehicle="excavator">🏗️</div>
+        <div class="vehicle fire-truck" data-vehicle="firetruck">🚒</div>
+        <div class="vehicle motorcycle" data-vehicle="motorcycle">🏍️</div>
+        <div class="vehicle train" data-vehicle="train">🚂</div>
+        <div class="vehicle taxi" data-vehicle="taxi">🚕</div>
+        <div class="vehicle police" data-vehicle="police">🚓</div>
     </div>
 
     <div class="sky-parade">
-        <div class="sky-vehicle airplane">✈️</div>
-        <div class="sky-vehicle helicopter">🚁</div>
-        <div class="sky-vehicle rocket">🚀</div>
-        <div class="sky-vehicle small-plane">🛩️</div>
-        <div class="sky-vehicle ufo">🛸</div>
+        <div class="sky-vehicle airplane" data-vehicle="airplane">✈️</div>
+        <div class="sky-vehicle helicopter" data-vehicle="helicopter">🚁</div>
+        <div class="sky-vehicle rocket" data-vehicle="rocket">🚀</div>
+        <div class="sky-vehicle small-plane" data-vehicle="smallplane">🛩️</div>
+        <div class="sky-vehicle ufo" data-vehicle="ufo">🛸</div>
     </div>
 
     <div class="traffic-light" id="traffic-light">
@@ -65,7 +56,7 @@
         <div class="light green"></div>
     </div>
 
-    <main class="invitation-container">
+    <main class="invitation-container" data-start="2026-01-04T13:00:00-06:00" data-end="2026-01-04T18:00:00-06:00" data-birthday="2025-12-31T12:38:00-06:00">
         <section class="hero">
             <div class="construction-tape top"></div>
             <div class="age-badge">
@@ -74,8 +65,8 @@
             </div>
             <h1 class="title">
                 <span class="pre-title">¡Vroom Vroom!</span>
-                <span class="name">ISHAN</span>
-                <span class="subtitle">¡cumple DOS años!</span>
+                <span class="name" data-name="ISHAN">ISHAN</span>
+                <span class="subtitle" data-after="¡cumplió DOS años!" data-thanks="su segundo cumpleaños!">¡cumple DOS años!</span>
             </h1>
             <div class="vehicle-row">
                 <span class="bounce-vehicle">🚗</span>
@@ -91,16 +82,17 @@
             <div class="detail-card date-card">
                 <div class="card-icon">📅</div>
                 <h3>Cuándo</h3>
-                <p class="primary">Domingo, 4 de enero de 2026</p>
-                <p class="secondary">1:00 PM - 6:00 PM</p>
+                <p class="primary">Domingo 4 de enero de 2026</p>
+                <p class="secondary">de 1:00 p. m. a 6:00 p. m.</p>
             </div>
-            
+
             <div class="detail-card location-card">
                 <div class="card-icon">📍</div>
                 <h3>Dónde</h3>
                 <p class="primary">Salón de Fiestas Microkids</p>
-                <p class="secondary">Juan Sánchez Azcona 524<br>Narvarte Poniente, Benito Juárez</p>
-                <a href="https://maps.app.goo.gl/3M3azLVywCM9xxuf8" target="_blank" class="map-link">
+                <p class="secondary">Juan Sánchez Azcona 524
+Narvarte Poniente, Benito Juárez</p>
+                <a href="https://maps.app.goo.gl/3M3azLVywCM9xxuf8" target="_blank" rel="noopener" class="map-link">
                     🗺️ Cómo llegar
                 </a>
             </div>
@@ -148,11 +140,11 @@
             <div class="rsvp-content">
                 <h2>🎉 ¡Te esperamos!</h2>
                 <p>Por favor confirma tu asistencia a la fiesta de cumpleaños de Ishan</p>
-                
+
                 <div class="rsvp-buttons">
-                    <a href="https://api.whatsapp.com/send?phone=5215527151292&text=Confirmo%20mi%20asistencia%20a%20la%20fiesta%F0%9F%8E%88%F0%9F%8E%82" 
-                       target="_blank" 
-                       class="rsvp-btn yes" 
+                    <a href="https://api.whatsapp.com/send?phone=5215527151292&amp;text=Confirmo%20mi%20asistencia%20a%20la%20fiesta%F0%9F%8E%88%F0%9F%8E%82"
+                       target="_blank" rel="noopener"
+                       class="rsvp-btn yes"
                        id="rsvp-yes">
                         <span class="btn-emoji">🚗</span>
                         <span class="btn-text">¡Vroom! ¡Sí voy!</span>
@@ -161,7 +153,7 @@
 
                 <div class="contact-info">
                     <p>¿Preguntas? Contáctanos por WhatsApp:</p>
-                    <a href="https://api.whatsapp.com/send?phone=5215527151292" target="_blank" class="contact-link">
+                    <a href="https://api.whatsapp.com/send?phone=5215527151292" target="_blank" rel="noopener" class="contact-link">
                         💬 Enviar mensaje
                     </a>
                 </div>
@@ -170,6 +162,10 @@
 
         <section class="countdown-section">
             <h2>🚦 ¡Cuenta regresiva para la fiesta!</h2>
+            <div class="party-live" hidden>
+                <div class="party-live-text"></div>
+                <div class="party-live-sub">Si no estás aquí... ¡date prisa! 🏃‍♂️💨</div>
+            </div>
             <div class="countdown" id="countdown">
                 <div class="countdown-item">
                     <span class="number" id="days">00</span>
@@ -190,6 +186,14 @@
             </div>
         </section>
 
+        <section class="thank-you-message" hidden>
+            <h2>🚗 ¡Fue una fiesta increíble! 🚗</h2>
+            <p>Gracias a todos los que vinieron a celebrar con nosotros. ¡ISHAN se divirtió mucho con todos ustedes!</p>
+            <div class="thank-you-hearts">
+                <span>❤️</span><span>🧡</span><span>💛</span><span>💚</span><span>💙</span><span>💜</span>
+            </div>
+            <p class="thank-you-small">Con cariño, la familia de ISHAN 🚜</p>
+        </section>
         <footer class="footer">
             <div class="footer-vehicles">
                 <span>🚗</span><span>🚕</span><span>🚙</span><span>🚢</span><span>⛴️</span>
@@ -203,7 +207,5 @@
         </footer>
     </main>
 
-    <script src="config.js"></script>
-    <script src="../shared/script.js"></script>
 </body>
 </html>

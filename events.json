@@ -1,0 +1,31 @@
+{
+  "events": {
+    "2": {
+      "theme": "vehicles",
+      "name": "Ishan",
+      "birthday": "2025-12-31T12:38",
+      "date": "2026-01-04",
+      "time": "13:00",
+      "endTime": "18:00",
+      "utcOffset": "-06:00",
+      "venue": "Salón de Fiestas Microkids",
+      "address": ["Juan Sánchez Azcona 524", "Narvarte Poniente, Benito Juárez"],
+      "mapsUrl": "https://maps.app.goo.gl/3M3azLVywCM9xxuf8",
+      "whatsapp": "5215527151292",
+      "shareImage": "https://em-content.zobj.net/source/apple/391/racing-car_1f3ce-fe0f.png"
+    },
+    "3": {
+      "theme": "meadow",
+      "name": "Ishan",
+      "date": "2027-01-03",
+      "time": "12:00",
+      "endTime": "17:00",
+      "utcOffset": "-06:00",
+      "address": ["Enrique Rébsamen 1144", "Colonia Del Valle Centro", "Ciudad de México"],
+      "parking": "Podrás encontrar estacionamiento sobre la calle Enrique Rébsamen o la calle contigua de Heriberto Frías.",
+      "rsvpEndpoint": "https://formspree.io/f/mgayarpp",
+      "maxGuests": 4,
+      "shareImage": "https://rrwt.github.io/ishan/3rd/portada-v2.png"
+    }
+  }
+}
